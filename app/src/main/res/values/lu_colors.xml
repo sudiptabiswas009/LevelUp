@@ -1,0 +1,19 @@
+<resources>
+    <color name="lu_bg">#F5F2FC</color>
+    <color name="lu_card">#FFFFFF</color>
+    <color name="lu_panel">#EDE6FA</color>
+    <color name="lu_border">#E2DAF2</color>
+    <color name="lu_text">#24183F</color>
+    <color name="lu_muted">#675C7D</color>
+    <color name="lu_purple">#6636C6</color>
+    <color name="lu_purple2">#6940CE</color>
+    <color name="lu_gold">#FFB52D</color>
+    <color name="lu_gold_text">#835A12</color>
+    <color name="lu_track">#E5DCF4</color>
+    <color name="lu_green">#107468</color>
+    <color name="lu_green_bg">#E5F5EF</color>
+    <color name="lu_danger">#DE4876</color>
+    <color name="lu_boss">#FFF1F8</color>
+    <color name="lu_nav">#FFFFFF</color>
+    <color name="lu_ink">#FFFFFF</color>
+</resources>

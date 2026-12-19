@@ -1,0 +1,454 @@
+<ScrollView
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools" android:layout_width="match_parent" android:layout_height="match_parent"
+    android:fillViewport="true"
+    android:scrollbars="none"
+    tools:context="frontend.MainActivity"
+    android:background="@color/lu_bg">
+  <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+      android:orientation="vertical"
+      android:paddingHorizontal="@dimen/gutter"
+      android:paddingTop="16dp"
+      android:paddingBottom="32dp"
+      android:focusableInTouchMode="true">
+    <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:text="@string/ui_your_journey"
+        android:textSize="12sp"
+        android:textColor="@color/lu_purple"
+        android:fontFamily="sans-serif-medium"
+        android:letterSpacing="0.09" />
+    <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="5dp"
+        android:text="@string/ui_progress"
+        android:textSize="24sp"
+        android:textColor="@color/lu_text"
+        android:fontFamily="@font/rune" />
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp"
+        android:orientation="horizontal"
+        android:baselineAligned="false"
+        android:gravity="center_vertical">
+      <android.widget.ToggleButton
+          android:stateListAnimator="@null"
+          android:elevation="0dp"
+          android:id="@+id/period0" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
+          android:background="@drawable/lu_chip"
+          android:padding="2dp" android:layout_marginStart="3dp"
+          android:textOn="@string/ui_today"
+          android:textOff="@string/ui_today"
+          android:checked="false"
+          android:minHeight="48dp"
+          android:textSize="13sp"
+          android:textAllCaps="false"
+          android:textColor="@color/lu_chip_text" />
+      <android.widget.ToggleButton
+          android:stateListAnimator="@null"
+          android:elevation="0dp"
+          android:id="@+id/period1" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
+          android:background="@drawable/lu_chip"
+          android:padding="2dp" android:layout_marginStart="3dp"
+          android:textOn="@string/ui_week"
+          android:textOff="@string/ui_week"
+          android:checked="true"
+          android:minHeight="48dp"
+          android:textSize="13sp"
+          android:textAllCaps="false"
+          android:textColor="@color/lu_chip_text" />
+      <android.widget.ToggleButton
+          android:stateListAnimator="@null"
+          android:elevation="0dp"
+          android:id="@+id/period2" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
+          android:background="@drawable/lu_chip"
+          android:padding="2dp" android:layout_marginStart="3dp"
+          android:textOn="@string/ui_month"
+          android:textOff="@string/ui_month"
+          android:checked="false"
+          android:minHeight="48dp"
+          android:textSize="13sp"
+          android:textAllCaps="false"
+          android:textColor="@color/lu_chip_text" />
+    </LinearLayout>
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:background="@drawable/lu_card"
+        android:padding="16dp" android:layout_marginTop="12dp"
+        android:orientation="vertical">
+      <TextView
+          android:id="@+id/rate" android:layout_width="match_parent" android:layout_height="wrap_content"
+          android:textSize="28sp"
+          android:textColor="@color/lu_purple"
+          android:fontFamily="@font/rune" />
+      <TextView
+          android:id="@+id/totals" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="5dp"
+          android:textSize="16sp"
+          android:textColor="@color/lu_text"
+          android:fontFamily="sans-serif-medium" />
+      <TextView
+          android:id="@+id/points" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="4dp"
+          android:textSize="13sp"
+          android:textColor="@color/lu_muted"
+          android:fontFamily="sans-serif" />
+    </LinearLayout>
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:background="@drawable/lu_card"
+        android:padding="16dp" android:layout_marginTop="12dp"
+        android:orientation="vertical">
+      <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+          android:text="@string/ui_last_7_days"
+          android:textSize="18sp"
+          android:textColor="@color/lu_text"
+          android:fontFamily="@font/rune" />
+      <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="4dp"
+          android:text="@string/ui_tasks_completed"
+          android:textSize="13sp"
+          android:textColor="@color/lu_muted"
+          android:fontFamily="sans-serif" />
+      <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="14dp"
+          android:orientation="horizontal"
+        android:baselineAligned="false"
+          android:gravity="center_vertical">
+        <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
+            android:orientation="vertical">
+          <TextView
+              android:id="@+id/pct0" android:layout_width="match_parent" android:layout_height="wrap_content"
+              android:textSize="13sp"
+              android:textColor="@color/lu_muted"
+              android:fontFamily="sans-serif"
+              android:gravity="center" />
+          <FrameLayout android:layout_width="18dp" android:layout_height="100dp"
+              android:background="@drawable/lu_track" android:layout_marginTop="6dp" android:layout_gravity="center">
+            <View
+                android:id="@+id/column0" android:layout_width="match_parent" android:layout_height="0dp"
+                android:background="@drawable/lu_purple" android:layout_gravity="bottom" />
+          </FrameLayout>
+          <TextView
+              android:id="@+id/weekday0" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="5dp"
+              android:text="@string/ui_m"
+              android:textSize="13sp"
+              android:textColor="@color/lu_muted"
+              android:fontFamily="sans-serif"
+              android:gravity="center" />
+        </LinearLayout>
+        <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
+            android:orientation="vertical">
+          <TextView
+              android:id="@+id/pct1" android:layout_width="match_parent" android:layout_height="wrap_content"
+              android:textSize="13sp"
+              android:textColor="@color/lu_muted"
+              android:fontFamily="sans-serif"
+              android:gravity="center" />
+          <FrameLayout android:layout_width="18dp" android:layout_height="100dp"
+              android:background="@drawable/lu_track" android:layout_marginTop="6dp" android:layout_gravity="center">
+            <View
+                android:id="@+id/column1" android:layout_width="match_parent" android:layout_height="0dp"
+                android:background="@drawable/lu_purple" android:layout_gravity="bottom" />
+          </FrameLayout>
+          <TextView
+              android:id="@+id/weekday1" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="5dp"
+              android:text="@string/ui_t"
+              android:textSize="13sp"
+              android:textColor="@color/lu_muted"
+              android:fontFamily="sans-serif"
+              android:gravity="center" />
+        </LinearLayout>
+        <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
+            android:orientation="vertical">
+          <TextView
+              android:id="@+id/pct2" android:layout_width="match_parent" android:layout_height="wrap_content"
+              android:textSize="13sp"
+              android:textColor="@color/lu_muted"
+              android:fontFamily="sans-serif"
+              android:gravity="center" />
+          <FrameLayout android:layout_width="18dp" android:layout_height="100dp"
+              android:background="@drawable/lu_track" android:layout_marginTop="6dp" android:layout_gravity="center">
+            <View
+                android:id="@+id/column2" android:layout_width="match_parent" android:layout_height="0dp"
+                android:background="@drawable/lu_purple" android:layout_gravity="bottom" />
+          </FrameLayout>
+          <TextView
+              android:id="@+id/weekday2" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="5dp"
+              android:text="@string/ui_w"
+              android:textSize="13sp"
+              android:textColor="@color/lu_muted"
+              android:fontFamily="sans-serif"
+              android:gravity="center" />
+        </LinearLayout>
+        <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
+            android:orientation="vertical">
+          <TextView
+              android:id="@+id/pct3" android:layout_width="match_parent" android:layout_height="wrap_content"
+              android:textSize="13sp"
+              android:textColor="@color/lu_muted"
+              android:fontFamily="sans-serif"
+              android:gravity="center" />
+          <FrameLayout android:layout_width="18dp" android:layout_height="100dp"
+              android:background="@drawable/lu_track" android:layout_marginTop="6dp" android:layout_gravity="center">
+            <View
+                android:id="@+id/column3" android:layout_width="match_parent" android:layout_height="0dp"
+                android:background="@drawable/lu_purple" android:layout_gravity="bottom" />
+          </FrameLayout>
+          <TextView
+              android:id="@+id/weekday3" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="5dp"
+              android:text="@string/ui_t"
+              android:textSize="13sp"
+              android:textColor="@color/lu_muted"
+              android:fontFamily="sans-serif"
+              android:gravity="center" />
+        </LinearLayout>
+        <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
+            android:orientation="vertical">
+          <TextView
+              android:id="@+id/pct4" android:layout_width="match_parent" android:layout_height="wrap_content"
+              android:textSize="13sp"
+              android:textColor="@color/lu_muted"
+              android:fontFamily="sans-serif"
+              android:gravity="center" />
+          <FrameLayout android:layout_width="18dp" android:layout_height="100dp"
+              android:background="@drawable/lu_track" android:layout_marginTop="6dp" android:layout_gravity="center">
+            <View
+                android:id="@+id/column4" android:layout_width="match_parent" android:layout_height="0dp"
+                android:background="@drawable/lu_purple" android:layout_gravity="bottom" />
+          </FrameLayout>
+          <TextView
+              android:id="@+id/weekday4" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="5dp"
+              android:text="@string/ui_f"
+              android:textSize="13sp"
+              android:textColor="@color/lu_muted"
+              android:fontFamily="sans-serif"
+              android:gravity="center" />
+        </LinearLayout>
+        <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
+            android:orientation="vertical">
+          <TextView
+              android:id="@+id/pct5" android:layout_width="match_parent" android:layout_height="wrap_content"
+              android:textSize="13sp"
+              android:textColor="@color/lu_muted"
+              android:fontFamily="sans-serif"
+              android:gravity="center" />
+          <FrameLayout android:layout_width="18dp" android:layout_height="100dp"
+              android:background="@drawable/lu_track" android:layout_marginTop="6dp" android:layout_gravity="center">
+            <View
+                android:id="@+id/column5" android:layout_width="match_parent" android:layout_height="0dp"
+                android:background="@drawable/lu_purple" android:layout_gravity="bottom" />
+          </FrameLayout>
+          <TextView
+              android:id="@+id/weekday5" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="5dp"
+              android:text="@string/ui_s"
+              android:textSize="13sp"
+              android:textColor="@color/lu_muted"
+              android:fontFamily="sans-serif"
+              android:gravity="center" />
+        </LinearLayout>
+        <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
+            android:orientation="vertical">
+          <TextView
+              android:id="@+id/pct6" android:layout_width="match_parent" android:layout_height="wrap_content"
+              android:textSize="13sp"
+              android:textColor="@color/lu_muted"
+              android:fontFamily="sans-serif"
+              android:gravity="center" />
+          <FrameLayout android:layout_width="18dp" android:layout_height="100dp"
+              android:background="@drawable/lu_track" android:layout_marginTop="6dp" android:layout_gravity="center">
+            <View
+                android:id="@+id/column6" android:layout_width="match_parent" android:layout_height="0dp"
+                android:background="@drawable/lu_purple" android:layout_gravity="bottom" />
+          </FrameLayout>
+          <TextView
+              android:id="@+id/weekday6" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="5dp"
+              android:text="@string/ui_s"
+              android:textSize="13sp"
+              android:textColor="@color/lu_muted"
+              android:fontFamily="sans-serif"
+              android:gravity="center" />
+        </LinearLayout>
+      </LinearLayout>
+      <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="14dp"
+          android:text="@string/ui_weekly_review"
+          android:textSize="16sp"
+          android:textColor="@color/lu_text"
+          android:fontFamily="sans-serif-medium" />
+      <TextView
+          android:id="@+id/review" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="4dp"
+          android:text="@string/ui_review"
+          android:textSize="13sp"
+          android:textColor="@color/lu_muted"
+          android:fontFamily="sans-serif" />
+    </LinearLayout>
+    <LinearLayout
+        android:id="@+id/skills" android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:background="@drawable/lu_card"
+        android:padding="16dp" android:layout_marginTop="12dp"
+        android:orientation="vertical">
+      <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+          android:text="@string/ui_skills"
+          android:textSize="18sp"
+          android:textColor="@color/lu_text"
+          android:fontFamily="@font/rune" />
+      <TextView
+          android:id="@+id/skillText0" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="14dp"
+          android:text="@string/ui_coding"
+          android:textSize="16sp"
+          android:textColor="@color/lu_text"
+          android:fontFamily="sans-serif-medium" />
+      <com.google.android.material.progressindicator.LinearProgressIndicator
+          android:id="@+id/skillBar0" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="9dp"
+          android:progress="0"
+          android:max="100"
+          app:trackThickness="9dp"
+          app:trackCornerRadius="5dp"
+          app:trackColor="@color/lu_track"
+          app:indicatorColor="@color/lu_purple" />
+      <TextView
+          android:id="@+id/skillText1" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="14dp"
+          android:text="@string/ui_english"
+          android:textSize="16sp"
+          android:textColor="@color/lu_text"
+          android:fontFamily="sans-serif-medium" />
+      <com.google.android.material.progressindicator.LinearProgressIndicator
+          android:id="@+id/skillBar1" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="9dp"
+          android:progress="0"
+          android:max="100"
+          app:trackThickness="9dp"
+          app:trackCornerRadius="5dp"
+          app:trackColor="@color/lu_track"
+          app:indicatorColor="@color/lu_green" />
+      <TextView
+          android:id="@+id/skillText2" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="14dp"
+          android:text="@string/ui_fitness"
+          android:textSize="16sp"
+          android:textColor="@color/lu_text"
+          android:fontFamily="sans-serif-medium" />
+      <com.google.android.material.progressindicator.LinearProgressIndicator
+          android:id="@+id/skillBar2" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="9dp"
+          android:progress="0"
+          android:max="100"
+          app:trackThickness="9dp"
+          app:trackCornerRadius="5dp"
+          app:trackColor="@color/lu_track"
+          app:indicatorColor="@color/lu_danger" />
+      <TextView
+          android:id="@+id/skillText3" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="14dp"
+          android:text="@string/ui_other"
+          android:textSize="16sp"
+          android:textColor="@color/lu_text"
+          android:fontFamily="sans-serif-medium" />
+      <com.google.android.material.progressindicator.LinearProgressIndicator
+          android:id="@+id/skillBar3" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="9dp"
+          android:progress="0"
+          android:max="100"
+          app:trackThickness="9dp"
+          app:trackCornerRadius="5dp"
+          app:trackColor="@color/lu_track"
+          app:indicatorColor="@color/lu_gold" />
+    </LinearLayout>
+    <LinearLayout
+        android:id="@+id/suggestion" android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:background="@drawable/lu_green"
+        android:padding="16dp" android:layout_marginTop="12dp"
+        android:orientation="vertical">
+      <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+          android:text="@string/ui_routine_tip"
+          android:textSize="18sp"
+          android:textColor="@color/lu_text"
+          android:fontFamily="@font/rune" />
+      <TextView
+          android:id="@+id/tip" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp"
+          android:text="@string/ui_try_a_morning_start"
+          android:textSize="13sp"
+          android:textColor="@color/lu_muted"
+          android:fontFamily="sans-serif" />
+      <com.google.android.material.button.MaterialButton
+          android:id="@+id/applyTip" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp"
+          android:text="@string/ui_try_7_30_am"
+          android:minHeight="52dp"
+          android:minWidth="0dp"
+          android:paddingHorizontal="10dp"
+          android:textAllCaps="false"
+          android:textSize="14sp"
+          android:textColor="@color/lu_ink"
+          app:cornerRadius="13dp"
+          app:backgroundTint="@color/lu_purple2" />
+      <com.google.android.material.button.MaterialButton
+          android:id="@+id/dismiss" android:layout_width="match_parent" android:layout_height="wrap_content"
+          android:text="@string/ui_not_now"
+          android:minHeight="52dp"
+          android:minWidth="0dp"
+          android:paddingHorizontal="10dp"
+          android:textAllCaps="false"
+          android:textSize="14sp"
+          android:textColor="@color/lu_purple"
+          app:cornerRadius="13dp"
+          app:backgroundTint="@color/lu_panel" />
+    </LinearLayout>
+    <LinearLayout
+        android:id="@+id/badges" android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:background="@drawable/lu_card"
+        android:padding="16dp" android:layout_marginTop="12dp"
+        android:orientation="vertical">
+      <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+          android:text="@string/ui_badges"
+          android:textSize="18sp"
+          android:textColor="@color/lu_text"
+          android:fontFamily="@font/rune" />
+      <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="10dp"
+          android:orientation="horizontal"
+        android:baselineAligned="false"
+          android:gravity="center_vertical">
+        <ImageView android:layout_width="48dp" android:layout_height="48dp"
+            android:src="@drawable/lu_shield"
+            android:importantForAccessibility="no" />
+        <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:layout_marginStart="12dp"
+            android:orientation="vertical">
+          <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+              android:text="@string/ui_steady_explorer"
+              android:textSize="16sp"
+              android:textColor="@color/lu_text"
+              android:fontFamily="sans-serif-medium" />
+          <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+              android:id="@+id/activeBadge"
+              android:textSize="13sp"
+              android:textColor="@color/lu_muted"
+              android:fontFamily="sans-serif" />
+        </LinearLayout>
+      </LinearLayout>
+      <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12dp"
+          android:orientation="horizontal"
+        android:baselineAligned="false"
+          android:gravity="center_vertical">
+        <ImageView android:layout_width="48dp" android:layout_height="48dp"
+            android:src="@drawable/lu_dragon"
+            android:importantForAccessibility="no" />
+        <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:layout_marginStart="12dp"
+            android:orientation="vertical">
+          <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+              android:text="@string/ui_dragon_friend"
+              android:textSize="16sp"
+              android:textColor="@color/lu_text"
+              android:fontFamily="sans-serif-medium" />
+          <TextView
+              android:id="@+id/badge" android:layout_width="match_parent" android:layout_height="wrap_content"
+              android:text="@string/ui_finish_five_tasks"
+              android:textSize="13sp"
+              android:textColor="@color/lu_muted"
+              android:fontFamily="sans-serif" />
+        </LinearLayout>
+      </LinearLayout>
+    </LinearLayout>
+    <LinearLayout
+        android:id="@+id/log" android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:background="@drawable/lu_card"
+        android:padding="16dp" android:layout_marginTop="12dp"
+        android:orientation="vertical">
+      <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+          android:text="@string/ui_xp_history"
+          android:textSize="18sp"
+          android:textColor="@color/lu_text"
+          android:fontFamily="@font/rune" />
+      <TextView
+          android:id="@+id/history" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp"
+          android:text="@string/ui_history"
+          android:textSize="15sp"
+          android:textColor="@color/lu_text"
+          android:fontFamily="sans-serif"
+          android:lineSpacingExtra="5dp" />
+    </LinearLayout>
+  </LinearLayout>
+</ScrollView>

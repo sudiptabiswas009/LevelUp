@@ -1,0 +1,411 @@
+<ScrollView
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools" android:layout_width="match_parent" android:layout_height="match_parent"
+    android:fillViewport="true"
+    android:scrollbars="none"
+    tools:context="frontend.MainActivity"
+    android:background="@color/lu_bg">
+  <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+      android:orientation="vertical"
+      android:paddingHorizontal="@dimen/gutter"
+      android:paddingTop="16dp"
+      android:paddingBottom="32dp"
+      android:focusableInTouchMode="true">
+    <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:text="@string/ui_task_journal"
+        android:textSize="12sp"
+        android:textColor="@color/lu_purple"
+        android:fontFamily="sans-serif-medium"
+        android:letterSpacing="0.09" />
+    <TextView
+        android:id="@+id/formTitle" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="5dp"
+        android:text="@string/ui_add_task"
+        android:textSize="24sp"
+        android:textColor="@color/lu_text"
+        android:fontFamily="@font/rune" />
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:background="@drawable/lu_card"
+        android:padding="16dp" android:layout_marginTop="12dp"
+        android:orientation="vertical">
+      <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="14dp"
+          android:text="@string/ui_task_name"
+          android:textSize="16sp"
+          android:textColor="@color/lu_text"
+          android:fontFamily="sans-serif-medium" />
+      <EditText
+              android:importantForAutofill="no"
+          android:textColorHint="@color/lu_muted"
+          android:id="@+id/name" android:layout_width="match_parent" android:layout_height="wrap_content"
+          android:background="@drawable/lu_input"
+          android:padding="14dp" android:layout_marginTop="6dp"
+          android:hint="@string/ui_read_one_chapter"
+          android:inputType="textCapSentences"
+          android:minLines="1"
+          android:maxLength="80"
+          android:textSize="16sp"
+          android:minHeight="52dp"
+          android:gravity="top|start" />
+      <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="14dp"
+          android:text="@string/ui_description"
+          android:textSize="16sp"
+          android:textColor="@color/lu_text"
+          android:fontFamily="sans-serif-medium" />
+      <EditText
+              android:importantForAutofill="no"
+          android:textColorHint="@color/lu_muted"
+          android:id="@+id/desc" android:layout_width="match_parent" android:layout_height="wrap_content"
+          android:background="@drawable/lu_input"
+          android:padding="14dp" android:layout_marginTop="6dp"
+          android:hint="@string/ui_what_will_you_do"
+          android:inputType="textCapSentences|textMultiLine"
+          android:minLines="2"
+          android:maxLength="400"
+          android:textSize="16sp"
+          android:minHeight="52dp"
+          android:gravity="top|start" />
+      <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="14dp"
+          android:text="@string/ui_why_it_matters"
+          android:textSize="16sp"
+          android:textColor="@color/lu_text"
+          android:fontFamily="sans-serif-medium" />
+      <EditText
+              android:importantForAutofill="no"
+          android:textColorHint="@color/lu_muted"
+          android:id="@+id/why" android:layout_width="match_parent" android:layout_height="wrap_content"
+          android:background="@drawable/lu_input"
+          android:padding="14dp" android:layout_marginTop="6dp"
+          android:hint="@string/ui_enjoy_a_quiet_break"
+          android:inputType="textCapSentences"
+          android:minLines="1"
+          android:maxLength="80"
+          android:textSize="16sp"
+          android:minHeight="52dp"
+          android:gravity="top|start" />
+    </LinearLayout>
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:background="@drawable/lu_card"
+        android:padding="16dp" android:layout_marginTop="12dp"
+        android:orientation="vertical">
+      <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+          android:text="@string/ui_schedule"
+          android:textSize="18sp"
+          android:textColor="@color/lu_text"
+          android:fontFamily="@font/rune" />
+      <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="14dp"
+          android:text="@string/ui_start_time"
+          android:textSize="16sp"
+          android:textColor="@color/lu_text"
+          android:fontFamily="sans-serif-medium" />
+      <com.google.android.material.button.MaterialButton
+          android:id="@+id/time" android:layout_width="match_parent" android:layout_height="wrap_content"
+          android:text="@string/ui_5_00_pm"
+          android:minHeight="52dp"
+          android:minWidth="0dp"
+          android:paddingHorizontal="10dp"
+          android:textAllCaps="false"
+          android:textSize="14sp"
+          android:textColor="@color/lu_purple"
+          app:cornerRadius="13dp"
+          app:backgroundTint="@color/lu_panel" />
+      <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="10dp"
+          android:text="@string/ui_repeat"
+          android:textSize="16sp"
+          android:textColor="@color/lu_text"
+          android:fontFamily="sans-serif-medium" />
+      <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp"
+          android:orientation="horizontal"
+        android:baselineAligned="false"
+          android:gravity="center_vertical">
+        <android.widget.ToggleButton
+            android:stateListAnimator="@null"
+            android:elevation="0dp"
+            android:id="@+id/day0" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
+            android:background="@drawable/lu_chip"
+            android:padding="2dp" android:layout_marginStart="3dp"
+            android:textOn="@string/ui_m"
+            android:textOff="@string/ui_m"
+            android:checked="false"
+            android:minHeight="48dp"
+            android:textSize="13sp"
+            android:textAllCaps="false"
+            android:textColor="@color/lu_chip_text" />
+        <android.widget.ToggleButton
+            android:stateListAnimator="@null"
+            android:elevation="0dp"
+            android:id="@+id/day1" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
+            android:background="@drawable/lu_chip"
+            android:padding="2dp" android:layout_marginStart="3dp"
+            android:textOn="@string/ui_t"
+            android:textOff="@string/ui_t"
+            android:checked="false"
+            android:minHeight="48dp"
+            android:textSize="13sp"
+            android:textAllCaps="false"
+            android:textColor="@color/lu_chip_text" />
+        <android.widget.ToggleButton
+            android:stateListAnimator="@null"
+            android:elevation="0dp"
+            android:id="@+id/day2" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
+            android:background="@drawable/lu_chip"
+            android:padding="2dp" android:layout_marginStart="3dp"
+            android:textOn="@string/ui_w"
+            android:textOff="@string/ui_w"
+            android:checked="false"
+            android:minHeight="48dp"
+            android:textSize="13sp"
+            android:textAllCaps="false"
+            android:textColor="@color/lu_chip_text" />
+        <android.widget.ToggleButton
+            android:stateListAnimator="@null"
+            android:elevation="0dp"
+            android:id="@+id/day3" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
+            android:background="@drawable/lu_chip"
+            android:padding="2dp" android:layout_marginStart="3dp"
+            android:textOn="@string/ui_t"
+            android:textOff="@string/ui_t"
+            android:checked="false"
+            android:minHeight="48dp"
+            android:textSize="13sp"
+            android:textAllCaps="false"
+            android:textColor="@color/lu_chip_text" />
+        <android.widget.ToggleButton
+            android:stateListAnimator="@null"
+            android:elevation="0dp"
+            android:id="@+id/day4" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
+            android:background="@drawable/lu_chip"
+            android:padding="2dp" android:layout_marginStart="3dp"
+            android:textOn="@string/ui_f"
+            android:textOff="@string/ui_f"
+            android:checked="false"
+            android:minHeight="48dp"
+            android:textSize="13sp"
+            android:textAllCaps="false"
+            android:textColor="@color/lu_chip_text" />
+        <android.widget.ToggleButton
+            android:stateListAnimator="@null"
+            android:elevation="0dp"
+            android:id="@+id/day5" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
+            android:background="@drawable/lu_chip"
+            android:padding="2dp" android:layout_marginStart="3dp"
+            android:textOn="@string/ui_s"
+            android:textOff="@string/ui_s"
+            android:checked="false"
+            android:minHeight="48dp"
+            android:textSize="13sp"
+            android:textAllCaps="false"
+            android:textColor="@color/lu_chip_text" />
+        <android.widget.ToggleButton
+            android:stateListAnimator="@null"
+            android:elevation="0dp"
+            android:id="@+id/day6" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
+            android:background="@drawable/lu_chip"
+            android:padding="2dp" android:layout_marginStart="3dp"
+            android:textOn="@string/ui_s"
+            android:textOff="@string/ui_s"
+            android:checked="false"
+            android:minHeight="48dp"
+            android:textSize="13sp"
+            android:textAllCaps="false"
+            android:textColor="@color/lu_chip_text" />
+      </LinearLayout>
+      <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="6dp"
+          android:text="@string/ui_leave_all_days_off_for_a"
+          android:textSize="13sp"
+          android:textColor="@color/lu_muted"
+          android:fontFamily="sans-serif" />
+      <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="16dp"
+          android:text="@string/ui_start_after"
+          android:textSize="16sp"
+          android:textColor="@color/lu_text"
+          android:fontFamily="sans-serif-medium" />
+      <com.google.android.material.button.MaterialButton
+          android:id="@+id/stack" android:layout_width="match_parent" android:layout_height="wrap_content"
+          android:text="@string/ui_no_previous_habit"
+          android:minHeight="52dp"
+          android:minWidth="0dp"
+          android:paddingHorizontal="10dp"
+          android:textAllCaps="false"
+          android:textSize="14sp"
+          android:textColor="@color/lu_purple"
+          app:cornerRadius="13dp"
+          app:backgroundTint="@color/lu_panel" />
+      <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12dp"
+          android:text="@string/ui_reminder"
+          android:textSize="16sp"
+          android:textColor="@color/lu_text"
+          android:fontFamily="sans-serif-medium" />
+      <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp"
+          android:orientation="horizontal"
+        android:baselineAligned="false"
+          android:gravity="center_vertical">
+        <android.widget.ToggleButton
+            android:stateListAnimator="@null"
+            android:elevation="0dp"
+            android:id="@+id/reminder0" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
+            android:background="@drawable/lu_chip"
+            android:padding="2dp" android:layout_marginStart="3dp"
+            android:textOn="@string/ui_gentle"
+            android:textOff="@string/ui_gentle"
+            android:checked="false"
+            android:minHeight="48dp"
+            android:textSize="13sp"
+            android:textAllCaps="false"
+            android:textColor="@color/lu_chip_text" />
+        <android.widget.ToggleButton
+            android:stateListAnimator="@null"
+            android:elevation="0dp"
+            android:id="@+id/reminder1" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
+            android:background="@drawable/lu_chip"
+            android:padding="2dp" android:layout_marginStart="3dp"
+            android:textOn="@string/ui_normal"
+            android:textOff="@string/ui_normal"
+            android:checked="true"
+            android:minHeight="48dp"
+            android:textSize="13sp"
+            android:textAllCaps="false"
+            android:textColor="@color/lu_chip_text" />
+        <android.widget.ToggleButton
+            android:stateListAnimator="@null"
+            android:elevation="0dp"
+            android:id="@+id/reminder2" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
+            android:background="@drawable/lu_chip"
+            android:padding="2dp" android:layout_marginStart="3dp"
+            android:textOn="@string/ui_off"
+            android:textOff="@string/ui_off"
+            android:checked="false"
+            android:minHeight="48dp"
+            android:textSize="13sp"
+            android:textAllCaps="false"
+            android:textColor="@color/lu_chip_text" />
+      </LinearLayout>
+      <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="6dp"
+          android:text="@string/ui_preview_only_alerts_are_not_scheduled"
+          android:textSize="13sp"
+          android:textColor="@color/lu_muted"
+          android:fontFamily="sans-serif" />
+    </LinearLayout>
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:background="@drawable/lu_card"
+        android:padding="16dp" android:layout_marginTop="12dp"
+        android:orientation="vertical">
+      <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+          android:text="@string/ui_skill"
+          android:textSize="18sp"
+          android:textColor="@color/lu_text"
+          android:fontFamily="@font/rune" />
+      <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp"
+          android:orientation="horizontal"
+        android:baselineAligned="false"
+          android:gravity="center_vertical">
+        <android.widget.ToggleButton
+            android:stateListAnimator="@null"
+            android:elevation="0dp"
+            android:id="@+id/skill0" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
+            android:background="@drawable/lu_chip"
+            android:padding="2dp" android:layout_marginStart="3dp"
+            android:textOn="@string/ui_coding"
+            android:textOff="@string/ui_coding"
+            android:checked="true"
+            android:minHeight="48dp"
+            android:textSize="13sp"
+            android:textAllCaps="false"
+            android:textColor="@color/lu_chip_text" />
+        <android.widget.ToggleButton
+            android:stateListAnimator="@null"
+            android:elevation="0dp"
+            android:id="@+id/skill1" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
+            android:background="@drawable/lu_chip"
+            android:padding="2dp" android:layout_marginStart="3dp"
+            android:textOn="@string/ui_english"
+            android:textOff="@string/ui_english"
+            android:checked="false"
+            android:minHeight="48dp"
+            android:textSize="13sp"
+            android:textAllCaps="false"
+            android:textColor="@color/lu_chip_text" />
+        <android.widget.ToggleButton
+            android:stateListAnimator="@null"
+            android:elevation="0dp"
+            android:id="@+id/skill2" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
+            android:background="@drawable/lu_chip"
+            android:padding="2dp" android:layout_marginStart="3dp"
+            android:textOn="@string/ui_fitness"
+            android:textOff="@string/ui_fitness"
+            android:checked="false"
+            android:minHeight="48dp"
+            android:textSize="13sp"
+            android:textAllCaps="false"
+            android:textColor="@color/lu_chip_text" />
+        <android.widget.ToggleButton
+            android:stateListAnimator="@null"
+            android:elevation="0dp"
+            android:id="@+id/skill3" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
+            android:background="@drawable/lu_chip"
+            android:padding="2dp" android:layout_marginStart="3dp"
+            android:textOn="@string/ui_other"
+            android:textOff="@string/ui_other"
+            android:checked="false"
+            android:minHeight="48dp"
+            android:textSize="13sp"
+            android:textAllCaps="false"
+            android:textColor="@color/lu_chip_text" />
+      </LinearLayout>
+      <com.google.android.material.materialswitch.MaterialSwitch
+          android:id="@+id/keep" android:layout_width="match_parent" android:layout_height="wrap_content"
+          android:text="@string/ui_keep_in_minimum_mode"
+          android:textSize="15sp"
+          android:textColor="@color/lu_text"
+          android:minHeight="52dp"
+          app:switchPadding="12dp" />
+      <LinearLayout
+          android:id="@+id/xpOptions" android:layout_width="match_parent" android:layout_height="wrap_content"
+          android:orientation="vertical">
+        <TextView
+            android:id="@+id/xpValue" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12dp"
+            android:textSize="16sp"
+            android:textColor="@color/lu_text"
+            android:fontFamily="sans-serif-medium" />
+        <SeekBar
+            android:id="@+id/slider" android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:max="9"
+            android:minHeight="48dp"
+            android:contentDescription="@string/ui_xp_reward" />
+      </LinearLayout>
+    </LinearLayout>
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/save" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="14dp"
+        android:text="@string/ui_save_task"
+        android:minHeight="52dp"
+        android:minWidth="0dp"
+        android:paddingHorizontal="10dp"
+        android:textAllCaps="false"
+        android:textSize="14sp"
+        android:textColor="@color/lu_ink"
+        app:cornerRadius="13dp"
+        app:backgroundTint="@color/lu_purple2" />
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/cancel" android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:text="@string/ui_cancel"
+        android:minHeight="52dp"
+        android:minWidth="0dp"
+        android:paddingHorizontal="10dp"
+        android:textAllCaps="false"
+        android:textSize="14sp"
+        android:textColor="@color/lu_purple"
+        app:cornerRadius="13dp"
+        app:backgroundTint="@color/lu_panel" />
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/delete" android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:text="@string/ui_delete_task"
+        android:minHeight="52dp"
+        android:minWidth="0dp"
+        android:paddingHorizontal="10dp"
+        android:textAllCaps="false"
+        android:textSize="14sp"
+        android:textColor="@color/lu_purple"
+        android:visibility="gone"
+        app:cornerRadius="13dp"
+        app:backgroundTint="@color/lu_panel" />
+  </LinearLayout>
+</ScrollView>

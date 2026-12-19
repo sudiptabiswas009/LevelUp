@@ -1,0 +1,43 @@
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/boss" android:layout_width="match_parent" android:layout_height="wrap_content"
+    android:background="@drawable/lu_boss"
+    android:padding="16dp" android:layout_marginTop="12dp"
+    android:orientation="vertical">
+  <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+      android:orientation="horizontal"
+        android:baselineAligned="false"
+      android:gravity="center_vertical">
+    <ImageView android:layout_width="64dp" android:layout_height="64dp"
+        android:src="@drawable/lu_dragon"
+        android:importantForAccessibility="no" />
+    <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:layout_marginStart="12dp"
+        android:orientation="vertical">
+      <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+          android:id="@+id/bossLabel"
+          android:textSize="12sp"
+          android:textColor="@color/lu_purple"
+          android:fontFamily="sans-serif-medium"
+          android:letterSpacing="0.09" />
+      <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="5dp"
+          android:text="@string/ui_dusk_drake"
+          android:textSize="18sp"
+          android:textColor="@color/lu_text"
+          android:fontFamily="@font/rune" />
+      <com.google.android.material.progressindicator.LinearProgressIndicator
+          android:id="@+id/hp" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="9dp"
+          android:progress="0"
+          android:max="100"
+          app:trackThickness="9dp"
+          app:trackCornerRadius="5dp"
+          app:trackColor="@color/lu_track"
+          app:indicatorColor="@color/lu_danger" />
+      <TextView
+          android:id="@+id/hpText" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="6dp"
+          android:textSize="13sp"
+          android:textColor="@color/lu_muted"
+          android:fontFamily="sans-serif" />
+    </LinearLayout>
+  </LinearLayout>
+</LinearLayout>

@@ -1,0 +1,11 @@
+<resources>
+    <style name="Theme.LevelUp" parent="Theme.Material3.DayNight.NoActionBar">
+        <item name="colorPrimary">@color/lu_purple</item>
+        <item name="colorOnPrimary">@color/lu_card</item>
+        <item name="colorSurface">@color/lu_card</item>
+        <item name="colorOnSurface">@color/lu_text</item>
+        <item name="colorSecondary">@color/lu_green</item>
+        <item name="android:windowBackground">@color/lu_bg</item>
+        <item name="android:forceDarkAllowed">false</item>
+    </style>
+</resources>

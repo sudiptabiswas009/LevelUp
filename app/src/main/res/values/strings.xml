@@ -1,0 +1,5 @@
+<resources>
+    <string name="app_name">LevelUp</string>
+    <string name="xp_reward">+%1$d XP</string>
+    <string name="other_days">Other days · Tap to edit</string>
+</resources>

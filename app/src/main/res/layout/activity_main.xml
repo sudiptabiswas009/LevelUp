@@ -1,0 +1,133 @@
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/main" android:layout_width="match_parent" android:layout_height="match_parent"
+    android:orientation="vertical"
+    tools:context="frontend.MainActivity"
+    android:background="@color/lu_bg">
+  <androidx.fragment.app.FragmentContainerView
+      android:id="@+id/content"
+      android:layout_width="match_parent"
+      android:layout_height="0dp"
+      android:layout_weight="1"
+      tools:layout="@layout/lu_home" />
+  <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+      android:padding="5dp"
+      android:orientation="horizontal"
+        android:baselineAligned="false"
+      android:gravity="center_vertical"
+      android:elevation="6dp"
+      android:background="@color/lu_nav">
+    <LinearLayout
+        android:id="@+id/tab0" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
+        android:background="@drawable/lu_nav_selected"
+        android:orientation="vertical"
+        android:gravity="center"
+        android:minHeight="58dp"
+        android:contentDescription="@string/ui_home"
+        android:focusable="true"
+        android:foreground="?attr/selectableItemBackground">
+      <ImageView
+          android:id="@+id/icon0" android:layout_width="32dp" android:layout_height="32dp"
+          android:padding="4dp"
+          android:src="@drawable/lu_ic_home"
+          android:importantForAccessibility="no" android:layout_gravity="center" />
+      <TextView
+          android:id="@+id/caption0" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="1dp"
+          android:text="@string/ui_home"
+          android:textSize="11sp"
+          android:textColor="@color/lu_muted"
+          android:fontFamily="sans-serif-medium"
+          android:gravity="center" />
+    </LinearLayout>
+    <LinearLayout
+        android:id="@+id/tab1" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
+        android:background="@drawable/lu_transparent"
+        android:orientation="vertical"
+        android:gravity="center"
+        android:minHeight="58dp"
+        android:contentDescription="@string/ui_quests"
+        android:focusable="true"
+        android:foreground="?attr/selectableItemBackground">
+      <ImageView
+          android:id="@+id/icon1" android:layout_width="32dp" android:layout_height="32dp"
+          android:padding="4dp"
+          android:src="@drawable/lu_ic_quests"
+          android:importantForAccessibility="no" android:layout_gravity="center" />
+      <TextView
+          android:id="@+id/caption1" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="1dp"
+          android:text="@string/ui_quests"
+          android:textSize="11sp"
+          android:textColor="@color/lu_muted"
+          android:fontFamily="sans-serif-medium"
+          android:gravity="center" />
+    </LinearLayout>
+    <LinearLayout
+        android:id="@+id/tab2" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
+        android:background="@drawable/lu_transparent"
+        android:orientation="vertical"
+        android:gravity="center"
+        android:minHeight="58dp"
+        android:contentDescription="@string/ui_add_task"
+        android:focusable="true"
+        android:foreground="?attr/selectableItemBackground">
+      <ImageView
+          android:id="@+id/icon2" android:layout_width="32dp" android:layout_height="32dp"
+          android:background="@drawable/lu_purple"
+          android:padding="4dp"
+          android:src="@drawable/lu_ic_add"
+          android:importantForAccessibility="no" android:layout_gravity="center" />
+      <TextView
+          android:id="@+id/caption2" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="1dp"
+          android:text="@string/ui_add"
+          android:textSize="11sp"
+          android:textColor="@color/lu_muted"
+          android:fontFamily="sans-serif-medium"
+          android:gravity="center" />
+    </LinearLayout>
+    <LinearLayout
+        android:id="@+id/tab3" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
+        android:background="@drawable/lu_transparent"
+        android:orientation="vertical"
+        android:gravity="center"
+        android:minHeight="58dp"
+        android:contentDescription="@string/ui_progress"
+        android:focusable="true"
+        android:foreground="?attr/selectableItemBackground">
+      <ImageView
+          android:id="@+id/icon3" android:layout_width="32dp" android:layout_height="32dp"
+          android:padding="4dp"
+          android:src="@drawable/lu_ic_progress"
+          android:importantForAccessibility="no" android:layout_gravity="center" />
+      <TextView
+          android:id="@+id/caption3" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="1dp"
+          android:text="@string/ui_progress"
+          android:textSize="11sp"
+          android:textColor="@color/lu_muted"
+          android:fontFamily="sans-serif-medium"
+          android:gravity="center" />
+    </LinearLayout>
+    <LinearLayout
+        android:id="@+id/tab4" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
+        android:background="@drawable/lu_transparent"
+        android:orientation="vertical"
+        android:gravity="center"
+        android:minHeight="58dp"
+        android:contentDescription="@string/ui_profile"
+        android:focusable="true"
+        android:foreground="?attr/selectableItemBackground">
+      <ImageView
+          android:id="@+id/icon4" android:layout_width="32dp" android:layout_height="32dp"
+          android:padding="4dp"
+          android:src="@drawable/lu_ic_profile"
+          android:importantForAccessibility="no" android:layout_gravity="center" />
+      <TextView
+          android:id="@+id/caption4" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="1dp"
+          android:text="@string/ui_profile"
+          android:textSize="11sp"
+          android:textColor="@color/lu_muted"
+          android:fontFamily="sans-serif-medium"
+          android:gravity="center" />
+    </LinearLayout>
+  </LinearLayout>
+</LinearLayout>
