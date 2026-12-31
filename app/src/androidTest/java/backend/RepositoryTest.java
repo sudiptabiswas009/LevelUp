@@ -66,7 +66,7 @@ public class RepositoryTest {
         assertTrue(result.tasks.isEmpty());
         assertArrayEquals(new int[]{1,1,40},result.report(0));
     }
-    @Test public void changingRepeatToOneOffDoesNotHideNewPlan() {
+    @Test public void clearingWeekdaysMakesTheTaskDaily() {
         Task t=make("Walk");
         t.days[0]=true;
         int id=tasks.save(t,MON);
@@ -76,7 +76,7 @@ public class RepositoryTest {
         tasks.save(t,MON+1);
         assertTrue(tasks.load(MON+2).tasks.get(0).due);
         tasks.check(id,MON+2,true);
-        assertTrue(tasks.load(MON+3).tasks.isEmpty());
+        assertTrue(tasks.load(MON+3).tasks.get(0).due);
         assertEquals(80,tasks.load(MON+3).total);
     }
     @Test public void noNewCreditAfterOptOutAndUndo() {
@@ -114,7 +114,7 @@ public class RepositoryTest {
         assertEquals(2,backend.gamification.Rules.level(state.total));
         assertEquals(500,state.skills[0]);
     }
-    @Test public void recurringAndOneTime() {
+    @Test public void recurringAndDaily() {
         Task t=make("Study");
         t.days[0]=t.days[2]=true;
         int id=tasks.save(t,MON);
@@ -123,11 +123,11 @@ public class RepositoryTest {
         tasks.check(once,MON,true);
         tasks.check(id,MON+1,true);
         assertNull(db.tasks().on(id,MON+1));
-        assertEquals(1,tasks.load(MON+1).tasks.size());
+        assertEquals(2,tasks.load(MON+1).tasks.size());
         assertFalse(tasks.load(MON+2).tasks.get(0).done);
         tasks.check(id,MON+2,true);
         tasks.archive(id,MON+8);
-        assertArrayEquals(new int[]{3,4,120},tasks.load(MON+8).report(2));
+        assertArrayEquals(new int[]{3,12,120},tasks.load(MON+8).report(2));
     }
     @Test public void optionalRewardsAndIdempotentBonuses() {
         players.settings(p -> p.game=false);
@@ -149,10 +149,56 @@ public class RepositoryTest {
         assertFalse(tasks.load(MON+1).chest);
         assertTrue(tasks.load(MON+1).boss);
         assertFalse(tasks.load(MON+7).boss);
-        tasks.accept(true,MON+7);
-        tasks.accept(true,MON+7);
-        assertEquals(1,tasks.load(MON+7).tasks.size());
+        assertEquals(6,tasks.load(MON+7).tasks.size());
+        assertEquals(330,tasks.load(MON+7).total);
     }
+    @Test public void threeTasksSurviveDayChangeAndArchiveIsExplicit() {
+        for(int i=0;i<3;i++) tasks.check(tasks.save(make("Routine "+i),MON),MON,true);
+        Progress next=tasks.load(MON+1);
+        assertEquals(3,next.tasks.size());
+        for(Task t:next.tasks) assertTrue(t.due && !t.done);
+        assertArrayEquals(new int[]{0,3,0},next.report(0));
+        assertEquals(120,next.total);
+        tasks.archive(next.tasks.get(0).id,MON+1);
+        assertEquals(2,tasks.load(MON+2).tasks.size());
+        assertEquals(120,tasks.load(MON+2).total);
+    }
+    @Test public void personalRewardsRequireLevelAndCannotBeClaimedTwice() {
+        players.setReward(2,"Movie night");
+        assertFalse(players.claimReward(2));
+        for(int i=0;i<5;i++) {
+            Task task=make("Practice");
+            task.xp=100;
+            tasks.check(tasks.save(task,MON),MON,true);
+        }
+        players.setReward(2,"New book");
+        assertTrue(players.claimReward(2));
+        assertFalse(players.claimReward(2));
+        players.setReward(2,"A novel");
+        players.removeReward(2);
+        assertTrue(tasks.load(MON+1).rewards.get(0).claimed);
+        players.setReward(3,"Picnic");
+        players.removeReward(3);
+        assertEquals(1,tasks.load(MON+1).rewards.size());
+    }
+    @Test public void analysisPreservesCompletionAcrossEditsAndArchive() {
+        int id=tasks.save(make("Before"),MON);
+        tasks.check(id,MON,true);
+        tasks.claim(MON,false);
+        Task edit=db.tasks().get(id);
+        edit.name="After";
+        tasks.save(edit,MON+1);
+        tasks.archive(id,MON+2);
+        DayReport earlier=DayReport.read(db,MON);
+        assertEquals(1,earlier.completed);
+        assertEquals(50,earlier.xp);
+        assertEquals("Before",earlier.tasks.get(0).name);
+        assertTrue(earlier.tasks.get(0).completedAt>0);
+        DayReport later=DayReport.read(db,MON+1);
+        assertEquals(0,later.completed);
+        assertEquals("After",later.tasks.get(0).name);
+    }
+
     @Test public void transactionRollsBackIfBonusFails() {
         for(int i=0;i<4;i++) tasks.check(tasks.save(make("Habit"),MON),MON,true);
         int last=tasks.save(make("Final"),MON);

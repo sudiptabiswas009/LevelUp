@@ -26,7 +26,6 @@ public final class Rules {
     public static final int SHIELD_DAYS = 7;
     public static final int STEP = 10, MAX_TASK = 100, DEFAULT_TASK = 40;
     public static final int CHEST = 10, FOCUS = 20, BOSS = 100, WEEK_GOAL = 5, ACTIVE_GOAL = 5;
-    public static final int FRESH = 10, STORY = 20;
     public static int level(int xp) { return 1 + xp / LEVEL_XP; }
     public static int skillLevel(int xp) { return 1 + xp / SKILL_XP; }
     public static String rank(int xp) { return level(xp) >= 8 ? "Pathfinder" : "Adventurer"; }

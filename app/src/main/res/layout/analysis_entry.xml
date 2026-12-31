@@ -1,0 +1,4 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" style="@style/LuBox">
+    <TextView android:id="@+id/entryTitle" style="@style/LuLine"/>
+    <TextView android:id="@+id/entryDetail" style="@style/LuLine.Sub" android:layout_marginTop="4dp"/>
+</LinearLayout>

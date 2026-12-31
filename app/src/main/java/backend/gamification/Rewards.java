@@ -32,22 +32,11 @@ public final class Rewards {
             row.reward=player.game ? task.xp : 0;
         }
         if(done && !player.game) row.reward=0;
+        row.completedAt=done ? System.currentTimeMillis() : 0;
         row.done=done;
         dao.update(row);
         // Undo excludes the original task credit. An unlocked weekly bonus stays unlocked.
         if (done && player.game && row.reward>0 && dao.rewarded(monday(row.day),row.day)>=WEEK_GOAL)
             grant(dao,boss(row.day),row.day,BOSS);
-    }
-
-    public static Task mission(boolean fresh,long day) {
-        Task t=new Task();
-        t.questKey=(fresh ? "fresh:" : "story:")+day;
-        t.name=fresh ? "One small step" : "Read a chapter";
-        t.reason=fresh ? "Start with two minutes" : "Discover a story";
-        t.hour=fresh ? 16 : 19;
-        t.xp=fresh ? FRESH : STORY;
-        t.skill=fresh ? 3 : 1;
-        t.essential=true;
-        return t;
     }
 }

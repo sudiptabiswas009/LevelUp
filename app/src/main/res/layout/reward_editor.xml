@@ -1,0 +1,9 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="wrap_content"
+    android:orientation="vertical" android:paddingHorizontal="22dp" android:paddingVertical="12dp">
+    <TextView style="@style/LuLine" android:text="@string/reward_level"/>
+    <EditText android:importantForAutofill="no" android:id="@+id/targetLevel" android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:minHeight="48dp" android:maxLength="6" android:inputType="number" android:hint="@string/reward_level"/>
+    <EditText android:importantForAutofill="no" android:id="@+id/personalTitle" android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:minHeight="52dp" android:maxLength="100" android:inputType="textCapSentences" android:hint="@string/reward_hint"/>
+</LinearLayout>

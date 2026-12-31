@@ -1,0 +1,22 @@
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="match_parent" android:fillViewport="true">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:paddingHorizontal="@dimen/gutter" android:paddingBottom="30dp" android:orientation="vertical">
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center_vertical">
+            <Button android:id="@+id/historyBack" style="@style/LuAction" android:layout_width="wrap_content" android:text="@string/back_to_dashboard"/>
+            <TextView style="@style/LuLine.Title" android:text="@string/analysis" android:gravity="end"/>
+        </LinearLayout>
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12dp" android:gravity="center_vertical">
+            <Button android:id="@+id/previousDay" style="@style/LuAction" android:layout_width="48dp" android:paddingHorizontal="0dp" android:textSize="24sp" android:text="@string/prev_arrow" android:contentDescription="@string/previous_day"/>
+            <Button android:id="@+id/reportDate" style="@style/LuAction" android:layout_width="0dp" android:layout_weight="1" android:layout_marginHorizontal="6dp" android:paddingHorizontal="4dp"/>
+            <Button android:id="@+id/nextDay" style="@style/LuAction" android:layout_width="48dp" android:paddingHorizontal="0dp" android:textSize="24sp" android:text="@string/next_arrow" android:contentDescription="@string/next_day"/>
+        </LinearLayout>
+        <LinearLayout style="@style/LuBox">
+            <TextView android:id="@+id/daySummary" style="@style/LuLine.Title"/>
+            <ProgressBar android:id="@+id/dayRate" style="?android:attr/progressBarStyleHorizontal"
+                android:layout_width="match_parent" android:layout_height="12dp" android:layout_marginVertical="10dp" android:max="100"/>
+            <TextView android:id="@+id/dayDetails" style="@style/LuLine.Sub" android:lineSpacingExtra="4dp"/>
+        </LinearLayout>
+        <LinearLayout android:id="@+id/dayItems" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical"/>
+    </LinearLayout>
+</ScrollView>

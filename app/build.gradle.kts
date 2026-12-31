@@ -12,8 +12,8 @@ android {
         applicationId = "com.example.levelup"
         minSdk = 36
         targetSdk = 37
-        versionCode = 2
-        versionName = "1.1"
+        versionCode = 6
+        versionName = "1.5"
         javaCompileOptions {
             annotationProcessorOptions {
                 arguments["room.schemaLocation"] = "$projectDir/schemas"

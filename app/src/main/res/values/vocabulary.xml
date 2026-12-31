@@ -1,0 +1,52 @@
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <string name="vocabulary">Vocabulary</string>
+    <string name="word_tab">Words</string>
+    <string name="word_shuffle">Shuffle</string>
+    <string name="word_unread">Unread</string>
+    <plurals name="word_reads">
+        <item quantity="one">Read %d time</item>
+        <item quantity="other">Read %d times</item>
+    </plurals>
+    <string name="word_home">21 sets · 630 words</string>
+    <string name="word_search">Search words or meanings</string>
+    <string name="word_practice">Practice</string>
+    <string name="word_progress" tools:ignore="PluralsCandidate">%1$d of %2$d learned</string>
+    <string name="word_meta">Set %1$d  ·  %2$s</string>
+    <string name="word_title">Set %1$d</string>
+    <string name="word_all_sets">All sets</string>
+    <string name="word_all_topics">All topics</string>
+    <string name="word_all">All words</string>
+    <string name="word_new">To learn</string>
+    <string name="word_learned">Learned</string>
+    <string name="word_known">Mark as learned</string>
+    <string name="word_none">No matching words</string>
+    <string name="word_reset">Clear search and filters</string>
+    <string name="word_error">Couldn’t open the vocabulary library.</string>
+    <string name="word_meaning">Meaning</string>
+    <string name="word_synonyms">Synonyms</string>
+    <string name="word_example">Example</string>
+    <string name="word_next">Next</string>
+    <string name="word_done">Done</string>
+    <string name="word_close">Close</string>
+    <string name="word_show">Show answer</string>
+    <string name="word_card">Card %1$d of %2$d</string>
+    <string name="word_filter">%1$s  ▾</string>
+    <string name="word_status">%1$s  ·  %2$s</string>
+    <plurals name="word_count">
+        <item quantity="one">%d word</item>
+        <item quantity="other">%d words</item>
+    </plurals>
+    <style name="WordFilter" parent="LuAction">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_marginTop">0dp</item>
+        <item name="android:layout_marginEnd">6dp</item>
+        <item name="android:paddingHorizontal">12dp</item>
+        <item name="android:textSize">13sp</item>
+    </style>
+    <style name="WordLabel" parent="LuLine.Sub">
+        <item name="android:layout_marginTop">14dp</item>
+        <item name="android:layout_marginBottom">3dp</item>
+        <item name="android:fontFamily">sans-serif-medium</item>
+        <item name="android:textColor">@color/lu_purple</item>
+    </style>
+</resources>

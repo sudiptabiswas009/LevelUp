@@ -1,6 +1,5 @@
 <resources>
     <string name="ui_home">"Home"</string>
-    <string name="ui_quests">"Quests"</string>
     <string name="ui_add_task">"Add task"</string>
     <string name="ui_add">"Add"</string>
     <string name="ui_progress">"Progress"</string>
@@ -27,14 +26,14 @@
     <string name="ui_w">"W"</string>
     <string name="ui_f">"F"</string>
     <string name="ui_s">"S"</string>
-    <string name="ui_leave_all_days_off_for_a">"Leave all days off for a one-time task."</string>
+    <string name="ui_leave_all_days_off_for_a">"Repeats every day unless you choose specific weekdays."</string>
     <string name="ui_start_after">"Start after"</string>
     <string name="ui_no_previous_habit">"No previous habit"</string>
     <string name="ui_reminder">"Reminder"</string>
     <string name="ui_gentle">"Gentle"</string>
     <string name="ui_normal">"Normal"</string>
     <string name="ui_off">"Off"</string>
-    <string name="ui_preview_only_alerts_are_not_scheduled">"Preference saved locally. Alerts are not scheduled."</string>
+    <string name="reminder_modes">"Gentle is silent. Normal uses your notification sound."</string>
     <string name="ui_skill">"Skill"</string>
     <string name="ui_coding">"Coding"</string>
     <string name="ui_english">"English"</string>
@@ -45,7 +44,6 @@
     <string name="ui_save_task">"Save task"</string>
     <string name="ui_cancel">"Cancel"</string>
     <string name="ui_delete_task">"Archive task"</string>
-    <string name="ui_good_morning">"Good morning,"</string>
     <string name="ui_daily_chest">"Daily chest"</string>
     <string name="ui_open">"Open"</string>
     <string name="ui_how_are_you_feeling">"How are you feeling?"</string>
@@ -54,7 +52,6 @@
     <string name="ui_low">"Low"</string>
     <string name="ui_tired">"Tired"</string>
     <string name="ui_today">"Today"</string>
-    <string name="ui_tap_a_task_to_edit_it">"Tap a task to edit it."</string>
     <string name="ui_player_card">"PLAYER CARD"</string>
     <string name="ui_customize_character">"Customize character"</string>
     <string name="ui_skills">"Skills"</string>
@@ -62,7 +59,7 @@
     <string name="ui_dark_theme">"Dark theme"</string>
     <string name="ui_show_rpg_rewards">"Earn and show RPG rewards"</string>
     <string name="ui_reminders">"Reminders"</string>
-    <string name="ui_preview_only_no_notifications_are_sent">"Preference only. No notifications are sent."</string>
+    <string name="reminder_status">"Task notifications"</string>
     <string name="ui_completion_sound">"Completion sound"</string>
     <string name="ui_haptic_feedback">"Haptic feedback"</string>
     <string name="ui_daily_routine">"Daily routine"</string>
@@ -91,9 +88,6 @@
     <string name="ui_finish_five_tasks">"Finish five tasks"</string>
     <string name="ui_xp_history">"XP history"</string>
     <string name="ui_history">"History"</string>
-    <string name="ui_adventure_log">"ADVENTURE LOG"</string>
-    <string name="ui_daily_missions">"Daily missions"</string>
-    <string name="ui_review_tasks">"Review tasks"</string>
     <string name="ui_focus_sprint">"FOCUS SPRINT"</string>
     <string name="ui_20_00">"20:00"</string>
     <string name="ui_5_min">"5 min"</string>
@@ -101,9 +95,5 @@
     <string name="ui_45_min">"45 min"</string>
     <string name="ui_start">"Start"</string>
     <string name="ui_reset">"Reset"</string>
-    <string name="ui_bonus_missions">"Bonus missions"</string>
-    <string name="ui_comeback_quest_pick_one_small_thing">"Comeback quest · Pick one small thing you can finish in two minutes."</string>
-    <string name="ui_accept_quest">"Accept quest"</string>
-    <string name="ui_read_a_chapter_of_something_you">"Read a chapter of something you enjoy."</string>
     <string name="ui_chevron">"›"</string>
 </resources>

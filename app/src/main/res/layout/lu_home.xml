@@ -12,92 +12,83 @@
       android:paddingTop="16dp"
       android:paddingBottom="32dp"
       android:focusableInTouchMode="true">
-    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
-        android:orientation="horizontal"
-        android:baselineAligned="false"
-        android:gravity="center_vertical">
-      <ImageView
-          android:id="@+id/avatar" android:layout_width="54dp" android:layout_height="54dp"
-          android:background="@drawable/lu_panel"
-          android:padding="3dp"
-          android:src="@drawable/lu_avatar"
-          android:importantForAccessibility="no" />
-      <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:layout_marginStart="10dp"
-          android:orientation="vertical">
-        <TextView
-            android:id="@+id/greeting" android:layout_width="match_parent" android:layout_height="wrap_content"
-            android:text="@string/ui_good_morning"
-            android:textSize="13sp"
-            android:textColor="@color/lu_muted"
-            android:fontFamily="sans-serif" />
-        <TextView
-            android:id="@+id/player" android:layout_width="match_parent" android:layout_height="wrap_content"
-            android:textSize="22sp"
-            android:textColor="@color/lu_text"
-            android:fontFamily="sans-serif-medium" />
-      </LinearLayout>
-      <LinearLayout
-          android:id="@+id/streak" android:layout_width="wrap_content" android:layout_height="wrap_content"
-          android:orientation="vertical">
-        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
-            android:id="@+id/streakLabel"
-            android:textSize="13sp"
-            android:textColor="@color/lu_gold_text"
-            android:fontFamily="sans-serif-medium" />
-        <LinearLayout android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="3dp"
-            android:orientation="horizontal"
-        android:baselineAligned="false"
-            android:gravity="center_vertical">
-          <ImageView android:layout_width="18dp" android:layout_height="18dp"
-              android:src="@drawable/lu_shield"
-              android:importantForAccessibility="no" />
-          <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="3dp"
-              android:id="@+id/shieldLabel"
-              android:textSize="13sp"
-              android:textColor="@color/lu_muted"
-              android:fontFamily="sans-serif" />
+
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center_vertical">
+        <ImageView android:id="@+id/avatar" android:layout_width="48dp" android:layout_height="48dp"
+            android:contentDescription="@string/ui_profile" android:src="@drawable/lu_avatar" android:background="@drawable/lu_panel" android:padding="3dp"/>
+        <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
+            android:layout_marginHorizontal="10dp" android:orientation="vertical">
+            <TextView style="@style/LuLine.Sub" android:id="@+id/greeting"/>
+            <TextView style="@style/LuLine.Title" android:id="@+id/player" android:textSize="21sp" android:maxLines="2" android:ellipsize="end"/>
         </LinearLayout>
-      </LinearLayout>
+        <Button android:id="@+id/openAnalysis" style="@style/LuAction" android:layout_width="wrap_content"
+            android:text="@string/analysis" app:icon="@drawable/lu_ic_progress" app:iconTint="@color/lu_purple"
+            app:iconSize="19dp" android:paddingHorizontal="14dp" android:layout_marginTop="0dp"/>
     </LinearLayout>
-    <LinearLayout
-        android:id="@+id/hero" android:layout_width="match_parent" android:layout_height="wrap_content"
-        android:background="@drawable/lu_card" android:layout_marginTop="14dp"
-        android:orientation="vertical"
-        android:clipToOutline="true">
-      <ImageView android:layout_width="match_parent" android:layout_height="wrap_content"
-          android:src="@drawable/valley"
-          android:adjustViewBounds="true"
-          android:scaleType="fitXY"
-          android:importantForAccessibility="no" />
-      <LinearLayout
-          android:id="@+id/stats" android:layout_width="match_parent" android:layout_height="wrap_content"
-          android:padding="14dp"
-          android:orientation="vertical">
-        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
-            android:orientation="horizontal"
-        android:baselineAligned="false"
-            android:gravity="center_vertical">
-          <TextView
-              android:id="@+id/level" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
-              android:textSize="14sp"
-              android:textColor="@color/lu_purple"
-              android:fontFamily="sans-serif-medium" />
-          <TextView
-              android:id="@+id/xp" android:layout_width="wrap_content" android:layout_height="wrap_content"
-              android:textSize="13sp"
-              android:textColor="@color/lu_muted"
-              android:fontFamily="sans-serif" />
+    <LinearLayout android:id="@+id/dateStrip" android:orientation="horizontal" android:layout_width="match_parent"
+        android:layout_height="wrap_content" android:layout_marginVertical="14dp" android:baselineAligned="false"/>
+    <FrameLayout android:id="@+id/hero" android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:background="@drawable/hero_shape" android:clipToOutline="true">
+        <ImageView android:layout_width="match_parent" android:layout_height="108dp" android:layout_gravity="center_vertical"
+            android:src="@drawable/valley" android:scaleType="centerCrop" android:importantForAccessibility="no"/>
+        <LinearLayout android:id="@+id/stats" android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:orientation="vertical" android:background="@drawable/hero_overlay" android:padding="16dp">
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:gravity="center_vertical" android:orientation="horizontal">
+                <TextView style="@style/LuLine" android:id="@+id/level" android:layout_width="0dp"
+                    android:layout_weight="1" android:textColor="#FFFFFF" android:textSize="15sp" android:fontFamily="@font/rune"/>
+                <TextView android:id="@+id/mapShortcut" android:layout_width="wrap_content"
+                    android:layout_height="wrap_content" android:text="@string/level_map" android:gravity="center"
+                    android:layout_marginStart="6dp" android:paddingHorizontal="10dp" android:paddingVertical="6dp"
+                    android:background="@drawable/trail_chip" android:textColor="#FFDE91" android:fontFamily="sans-serif-medium"
+                    android:textSize="13sp" android:drawablePadding="5dp" android:drawableStart="@drawable/ic_trail"/>
+            </LinearLayout>
+            <TextView style="@style/LuLine.Sub" android:id="@+id/xp" android:textColor="#EDE8FF" android:layout_marginTop="6dp"/>
+            <com.google.android.material.progressindicator.LinearProgressIndicator
+                android:id="@+id/xpBar" android:layout_width="155dp" android:layout_height="wrap_content"
+                android:layout_marginTop="6dp" app:trackThickness="6dp" app:trackCornerRadius="3dp"
+                app:trackColor="#55FFFFFF" app:indicatorColor="#FFC85C"/>
+            <LinearLayout android:id="@+id/streak" android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:layout_marginTop="9dp" android:gravity="center_vertical">
+                <TextView style="@style/LuLine.Sub" android:id="@+id/streakLabel" android:textColor="#FFDC8C" android:layout_width="wrap_content"/>
+                <ImageView android:layout_width="16dp" android:layout_height="16dp" android:src="@drawable/lu_shield"
+                    android:layout_marginStart="10dp" android:layout_marginEnd="4dp" android:importantForAccessibility="no"/>
+                <TextView style="@style/LuLine.Sub" android:id="@+id/shieldLabel" android:textColor="#FFFFFF" android:textSize="12sp"/>
+            </LinearLayout>
         </LinearLayout>
-        <com.google.android.material.progressindicator.LinearProgressIndicator
-            android:id="@+id/xpBar" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="9dp"
-            android:progress="0"
-            android:max="500"
-            app:trackThickness="9dp"
-            app:trackCornerRadius="5dp"
-            app:trackColor="@color/lu_track"
-            app:indicatorColor="@color/lu_purple" />
-      </LinearLayout>
+    </FrameLayout>
+    <LinearLayout android:id="@+id/personal" android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:orientation="horizontal" android:gravity="center_vertical" android:paddingHorizontal="6dp"
+        android:paddingVertical="8dp" android:minHeight="52dp" android:foreground="?attr/selectableItemBackground">
+        <ImageView android:layout_width="30dp" android:layout_height="30dp" android:src="@drawable/lu_chest" android:importantForAccessibility="no"/>
+        <TextView style="@style/LuLine" android:id="@+id/nextReward" android:layout_width="0dp" android:layout_weight="1"
+            android:layout_marginHorizontal="10dp" android:textColor="@color/lu_purple" android:textSize="14sp" android:text="@string/choose_reward"/>
+        <TextView style="@style/LuLine" android:layout_width="wrap_content" android:text="@string/ui_chevron" android:textColor="@color/lu_purple" android:textSize="22sp"/>
     </LinearLayout>
+    <LinearLayout android:id="@+id/openVocabulary" android:orientation="horizontal"
+        android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:gravity="center_vertical" android:focusable="true" android:layout_marginVertical="6dp"
+        android:background="@drawable/lu_card" android:foreground="?attr/selectableItemBackground"
+        android:paddingVertical="8dp" android:paddingHorizontal="12dp">
+        <ImageView android:layout_width="36dp" android:layout_height="36dp"
+            android:src="@drawable/vocab_book" android:importantForAccessibility="no"/>
+        <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content"
+            android:layout_weight="1" android:layout_marginHorizontal="10dp" android:orientation="vertical">
+            <TextView style="@style/LuLine" android:text="@string/vocabulary"/>
+            <TextView style="@style/LuLine.Sub" android:text="@string/word_home"/>
+        </LinearLayout>
+        <TextView style="@style/LuLine" android:layout_width="wrap_content" android:text="@string/ui_chevron"
+            android:textSize="22sp" android:textColor="@color/lu_purple" android:importantForAccessibility="no"/>
+    </LinearLayout>
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center_vertical" android:layout_marginTop="6dp">
+        <TextView style="@style/LuLine.Title" android:id="@+id/today" android:layout_width="0dp" android:layout_weight="1" android:text="@string/today_tasks" android:textSize="22sp"/>
+        <TextView style="@style/LuLine.Sub" android:id="@+id/count" android:layout_width="wrap_content" android:textColor="@color/lu_purple"/>
+    </LinearLayout>
+    <TextView style="@style/LuLine.Sub" android:id="@+id/filter" android:layout_marginTop="4dp"/>
+    <LinearLayout android:id="@+id/tasks" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical"/>
+    <Button android:id="@+id/emptyAdd" style="@style/LuAction" android:text="@string/ui_add_task"/>
+    <Button android:id="@+id/notifyCta" style="@style/LuAction" android:text="@string/notify_cta"/>
+    <View android:layout_width="match_parent" android:layout_height="10dp"/>
     <LinearLayout
         android:id="@+id/chest" android:layout_width="match_parent" android:layout_height="wrap_content"
         android:background="@drawable/lu_boss" android:layout_marginTop="10dp"
@@ -198,32 +189,7 @@
           android:textAllCaps="false"
           android:textColor="@color/lu_chip_text" />
     </LinearLayout>
-    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="22dp"
-        android:orientation="horizontal"
-        android:baselineAligned="false"
-        android:gravity="center_vertical">
-      <TextView
-          android:id="@+id/today" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
-          android:text="@string/ui_today"
-          android:textSize="18sp"
-          android:textColor="@color/lu_text"
-          android:fontFamily="@font/rune" />
-      <TextView
-          android:id="@+id/count" android:layout_width="wrap_content" android:layout_height="wrap_content"
-          android:textSize="13sp"
-          android:textColor="@color/lu_muted"
-          android:fontFamily="sans-serif" />
-    </LinearLayout>
-    <TextView
-        android:id="@+id/filter" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="4dp"
-        android:text="@string/ui_tap_a_task_to_edit_it"
-        android:textSize="13sp"
-        android:textColor="@color/lu_muted"
-        android:fontFamily="sans-serif" />
-    <LinearLayout
-        android:id="@+id/tasks" android:layout_width="match_parent" android:layout_height="wrap_content"
-        android:orientation="vertical">
-    </LinearLayout>
+    <include layout="@layout/focus_timer" />
     <include layout="@layout/boss" />
   </LinearLayout>
 </ScrollView>

@@ -12,6 +12,7 @@ public class Task {
     public boolean essential, archived;
     @NonNull public boolean[] days = new boolean[7];
     public long createdDay;
+    @ColumnInfo(defaultValue = "0") public long dailyFrom;
     public String questKey;
     @Ignore public boolean done, due;
     @Ignore public int earned;
@@ -31,6 +32,7 @@ public class Task {
         essential=t.essential;
         days=t.days.clone();
         createdDay=t.createdDay;
+        dailyFrom=t.dailyFrom;
         archived=t.archived;
         questKey=t.questKey;
         done=t.done;

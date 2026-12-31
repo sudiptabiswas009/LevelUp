@@ -210,7 +210,7 @@
             android:textColor="@color/lu_chip_text" />
       </LinearLayout>
       <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="6dp"
-          android:text="@string/ui_leave_all_days_off_for_a"
+          android:text="@string/ui_leave_all_days_off_for_a" android:id="@+id/repeatHint"
           android:textSize="13sp"
           android:textColor="@color/lu_muted"
           android:fontFamily="sans-serif" />
@@ -280,7 +280,7 @@
             android:textColor="@color/lu_chip_text" />
       </LinearLayout>
       <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="6dp"
-          android:text="@string/ui_preview_only_alerts_are_not_scheduled"
+          android:text="@string/reminder_modes" android:id="@+id/reminderHint"
           android:textSize="13sp"
           android:textColor="@color/lu_muted"
           android:fontFamily="sans-serif" />

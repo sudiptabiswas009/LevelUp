@@ -21,6 +21,29 @@ public final class PlayerRepository {
         });
     }
 
+    public void setReward(int level,String title) {
+        String value=title.strip();
+        if(level<1 || level>100000 || value.isEmpty() || value.length()>100)
+            throw new IllegalArgumentException("Choose a level and enter your reward");
+        db.runInTransaction(() -> {
+            LevelReward reward=db.players().reward(level);
+            if(reward==null) reward=new LevelReward();
+            reward.level=level;
+            reward.title=value;
+            db.players().save(reward);
+        });
+    }
+
+    public void removeReward(int level) { db.players().removeReward(level); }
+
+    public boolean claimReward(int level) {
+        return db.runInTransaction(() -> {
+            int xp=db.tasks().taskXp()+db.tasks().bonusXp();
+            return db.players().get().game && backend.gamification.Rules.level(xp)>=level
+                    && db.players().claim(level)==1;
+        });
+    }
+
     public void settings(Consumer<Player> change) {
         db.runInTransaction(() -> {
             Player player=db.players().get();

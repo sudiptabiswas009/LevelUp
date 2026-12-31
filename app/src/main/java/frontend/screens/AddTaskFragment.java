@@ -34,8 +34,17 @@ public final class AddTaskFragment extends LevelFragment {
         show(0);
     }
 
+    private void reminderHint() {
+        boolean active=vm.draft.reminder!=2;
+        boolean blocked=!backend.notifications.ReminderScheduler.allowed(requireContext());
+        text(R.id.reminderHint,!active ? "No notification for this task." :
+            !vm.notify ? "Reminders are paused in Profile." : blocked ? "Tap to allow task notifications" :
+            getString(R.string.reminder_modes));
+        v(R.id.reminderHint).setOnClickListener(active && vm.notify && blocked ? view -> host().enableReminders() : null);
+    }
+
     @Override public void refresh() {
-        if(editingTask==null) super.refresh();
+        if(editingTask==null) super.refresh(); else reminderHint();
     }
 
     @Override void bind() {
@@ -53,7 +62,9 @@ public final class AddTaskFragment extends LevelFragment {
             text(R.id.time,TaskTime.format(requireContext(), t));
         },t.hour,t.minute,android.text.format.DateFormat.is24HourFormat(requireContext())).show());
         choice(new int[]{R.id.skill0,R.id.skill1,R.id.skill2,R.id.skill3},t.skill,false,i -> t.skill=i);
-        choice(new int[]{R.id.reminder0,R.id.reminder1,R.id.reminder2},t.reminder,false,i -> t.reminder=i);
+        choice(new int[]{R.id.reminder0,R.id.reminder1,R.id.reminder2},t.reminder,false,i -> {t.reminder=i; reminderHint();});
+        reminderHint();
+        if(t.questKey!=null) text(R.id.repeatHint,"One-time task. Select weekdays to repeat.");
         String[] names = {"Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"};
         for (int i=0;i<7;i++) {
             int day=i;

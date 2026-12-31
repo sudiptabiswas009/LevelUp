@@ -1,0 +1,18 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="wrap_content"
+    android:gravity="center_vertical" android:background="@drawable/lu_card" android:padding="15dp">
+    <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
+        android:orientation="vertical" android:layout_marginEnd="8dp">
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:gravity="center_vertical">
+            <TextView style="@style/LuLine.Sub" android:id="@+id/wordGroup" android:textColor="@color/lu_purple"
+                android:layout_width="0dp" android:layout_weight="1" android:layout_marginEnd="6dp"/>
+            <TextView style="@style/LuLine.Sub" android:id="@+id/wordReads" android:layout_width="wrap_content"
+                android:fontFamily="sans-serif-medium" android:textSize="12sp"/>
+        </LinearLayout>
+        <TextView style="@style/LuLine.Title" android:id="@+id/wordHead" android:textSize="19sp" android:layout_marginVertical="3dp"/>
+        <TextView style="@style/LuLine.Sub" android:id="@+id/wordDefinition" android:textSize="15sp"/>
+    </LinearLayout>
+    <TextView style="@style/LuLine" android:layout_width="wrap_content" android:text="@string/ui_chevron"
+        android:textColor="@color/lu_purple" android:textSize="24sp" android:importantForAccessibility="no"/>
+</LinearLayout>

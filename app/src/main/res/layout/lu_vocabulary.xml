@@ -1,0 +1,46 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    android:orientation="vertical" android:focusableInTouchMode="true">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:gravity="center_vertical" android:paddingStart="0dp" android:paddingEnd="12dp" android:paddingVertical="6dp">
+        <Button style="@style/TrailArrow" android:id="@+id/wordsBack" android:text="@string/prev_arrow"
+            android:contentDescription="@string/map_back"/>
+        <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content"
+            android:layout_weight="1" android:orientation="vertical" android:layout_marginEnd="4dp">
+            <TextView style="@style/LuLine.Title" android:text="@string/vocabulary" android:textSize="21sp"/>
+            <TextView style="@style/LuLine.Sub" android:id="@+id/learnedTotal"/>
+        </LinearLayout>
+        <Button style="@style/LuAction" android:id="@+id/practiceWords" android:enabled="false"
+            android:layout_width="wrap_content" android:text="@string/word_practice"
+            android:paddingHorizontal="16dp" android:layout_marginTop="0dp"/>
+    </LinearLayout>
+    <EditText android:id="@+id/wordSearch" android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:layout_marginHorizontal="@dimen/gutter" android:background="@drawable/lu_card"
+        android:importantForAutofill="no" android:inputType="textFilter" android:imeOptions="actionSearch" android:hint="@string/word_search"
+        android:paddingHorizontal="15dp" android:paddingVertical="10dp" android:minHeight="48dp"
+        android:textSize="15sp" android:textColor="@color/lu_text" android:textColorHint="@color/lu_muted"
+        android:drawableStart="@drawable/vocab_book" android:drawablePadding="10dp" android:saveEnabled="false"/>
+    <HorizontalScrollView android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:scrollbars="none" android:layout_marginTop="6dp" android:paddingHorizontal="@dimen/gutter"
+        android:clipToPadding="false">
+        <LinearLayout android:layout_width="wrap_content" android:layout_height="wrap_content">
+            <Button android:id="@+id/wordSet" style="@style/WordFilter"/>
+            <Button android:id="@+id/wordTopic" style="@style/WordFilter"/>
+            <Button android:id="@+id/wordStatus" style="@style/WordFilter"/>
+        </LinearLayout>
+    </HorizontalScrollView>
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:paddingHorizontal="@dimen/gutter" android:gravity="center_vertical">
+        <TextView android:id="@+id/wordCount" style="@style/LuLine.Sub" android:layout_width="0dp"
+            android:layout_weight="1" android:accessibilityLiveRegion="polite"/>
+        <Button android:id="@+id/shuffleWords" style="@style/Widget.Material3.Button.TextButton"
+            android:layout_width="wrap_content" android:layout_height="wrap_content" android:minHeight="48dp"
+            android:text="@string/word_shuffle" android:enabled="false"/>
+    </LinearLayout>
+    <ListView android:id="@+id/wordList" android:layout_width="match_parent" android:layout_height="0dp"
+        android:layout_weight="1" android:divider="@android:color/transparent" android:dividerHeight="8dp"
+        android:paddingHorizontal="@dimen/gutter" android:paddingBottom="14dp" android:clipToPadding="false"
+        android:drawSelectorOnTop="true" android:saveEnabled="false"/>
+    <Button style="@style/LuAction" android:id="@+id/clearWords" android:text="@string/word_reset"
+        android:layout_marginHorizontal="@dimen/gutter" android:visibility="gone"/>
+</LinearLayout>

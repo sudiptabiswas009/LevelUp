@@ -6,12 +6,11 @@ import java.util.List;
 
 @Dao
 public interface TaskDao {
-    @Query("SELECT * FROM tasks WHERE archived=0 AND (days!=0 OR NOT EXISTS " +
+    @Query("SELECT * FROM tasks WHERE archived=0 AND (questKey IS NULL OR days!=0 OR NOT EXISTS " +
            "(SELECT 1 FROM task_days d WHERE d.taskId=tasks.id AND d.done=1 " +
            "AND d.day>=tasks.createdDay AND d.day<:today)) ORDER BY hour,minute,id")
     List<Task> active(long today);
     @Query("SELECT * FROM tasks WHERE id=:id AND archived=0") Task get(int id);
-    @Query("SELECT * FROM tasks WHERE questKey=:key LIMIT 1") Task quest(String key);
     @Insert long add(Task task);
     @Update void update(Task task);
     @Query("UPDATE tasks SET stack=0 WHERE stack=:id") void detach(int id);

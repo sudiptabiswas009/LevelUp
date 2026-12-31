@@ -40,6 +40,7 @@ public final class TaskRowAdapter {
             title.setText(t.name);
             Task parent = vm.find(t.stack);
             String details = TaskTime.format(row.getContext(), t)+"  ·  "+SKILLS[t.skill];
+            if (!t.repeats() && t.questKey==null) details+="  ·  Daily";
             if (t.repeats()) {
                 StringBuilder days=new StringBuilder();
                 for (int i=0;i<7;i++) if (t.days[i]) days.append(DayOfWeek.of(i+1)
@@ -59,7 +60,12 @@ public final class TaskRowAdapter {
             check.setContentDescription("Complete "+t.name);
             check.setSoundEffectsEnabled(false);
             check.setHapticFeedbackEnabled(vm.haptic);
-            title.setAlpha(t.done ? .65f : 1f);
+            if(t.done) {
+                title.setPaintFlags(title.getPaintFlags() | android.graphics.Paint.STRIKE_THRU_TEXT_FLAG);
+                title.setTextColor(row.getContext().getColor(R.color.lu_muted));
+                reward.setTextColor(row.getContext().getColor(R.color.lu_green));
+                reward.setBackgroundResource(R.drawable.lu_green);
+            }
             check.setOnCheckedChangeListener((b,done) -> {
                 check.setEnabled(false);
                 vm.check(t,done);

@@ -9,12 +9,15 @@ import static org.junit.Assert.*;
 
 public class DatabaseTest {
     private final Context context = InstrumentationRegistry.getInstrumentation().getTargetContext();
-    @Test public void upgradeFromFirstSchemaKeepsData() throws Exception {
+    @Test public void upgradeFromFirstSchemaKeepsData() throws Exception { upgrade(1); }
+    @Test public void restoreHiddenTasksFromVersionTwo() throws Exception { upgrade(2); }
+    private void upgrade(int version) throws Exception {
+        long today=java.time.LocalDate.now().toEpochDay();
         String file = "upgrade-test.db";
         context.deleteDatabase(file);
         try (android.database.sqlite.SQLiteDatabase old = context.openOrCreateDatabase(file,0,null);
              java.io.InputStream json = InstrumentationRegistry.getInstrumentation().getContext()
-                 .getAssets().open("backend.database.AppDatabase/1.json")) {
+                 .getAssets().open("backend.database.AppDatabase/"+version+".json")) {
             org.json.JSONArray tables = new org.json.JSONObject(new String(json.readAllBytes(),
                     java.nio.charset.StandardCharsets.UTF_8)).getJSONObject("database").getJSONArray("entities");
             for(int i=0; i<tables.length(); i++) {
@@ -28,13 +31,24 @@ public class DatabaseTest {
             old.execSQL("INSERT INTO player (id,name,avatar,minimum,exam,reminders,sound,haptic,game) VALUES(1,'Robin',1,0,0,1,1,1,1)");
             old.execSQL("INSERT INTO tasks (id,name,description,reason,hour,minute,skill,xp,reminder,stack,essential,archived,days,createdDay) VALUES(1,'Run','','',8,0,2,30,0,0,0,0,127,20000)");
             old.execSQL("INSERT INTO task_days (taskId,day,name,skill,reward,done) VALUES(1,20000,'Run',2,30,1)");
-            old.setVersion(1);
+            if(version==2) {
+                old.execSQL("UPDATE tasks SET days=0");
+                old.execSQL("INSERT INTO journal VALUES(?,2,0)",new Object[]{today});
+                old.execSQL("UPDATE task_days SET day=?",new Object[]{today-1});
+            }
+            old.setVersion(version);
         }
         try(AppDatabase db=AppDatabase.open(context,file)) {
             assertEquals("Robin",db.players().get().name);
             assertEquals("Run",db.tasks().get(1).name);
             assertEquals(30,db.tasks().taskXp());
-            assertNull(db.players().journal(20000));
+            if(version==2) {
+                backend.repositories.Progress p=new backend.repositories.TaskRepository(db).load(today);
+                assertTrue(p.tasks.get(0).due);
+                assertFalse(p.tasks.get(0).done);
+                assertEquals(2,p.journal.mood);
+                assertEquals(30,p.xp[1]);
+            } else assertNull(db.players().journal(20000));
         } finally { context.deleteDatabase(file); }
     }
 

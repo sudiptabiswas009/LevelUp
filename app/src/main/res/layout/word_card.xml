@@ -1,0 +1,28 @@
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="wrap_content">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:orientation="vertical" android:paddingHorizontal="24dp" android:paddingTop="24dp">
+        <TextView android:id="@+id/cardIndex" style="@style/LuLine.Sub" android:layout_marginBottom="10dp"/>
+        <TextView android:id="@+id/cardTopic" style="@style/LuLine.Sub" android:textColor="@color/lu_purple"/>
+        <TextView android:id="@+id/cardWord" style="@style/LuLine.Title" android:layout_marginVertical="4dp"/>
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:gravity="center_vertical">
+            <TextView android:id="@+id/cardPart" style="@style/LuLine.Sub" android:textStyle="italic"
+                android:layout_width="0dp" android:layout_weight="1"/>
+            <TextView android:id="@+id/cardReads" style="@style/LuLine.Sub" android:layout_width="wrap_content"
+                android:textColor="@color/lu_purple" android:fontFamily="sans-serif-medium"/>
+        </LinearLayout>
+        <LinearLayout android:id="@+id/cardAnswer" android:layout_width="match_parent"
+            android:layout_height="wrap_content" android:orientation="vertical">
+            <TextView style="@style/WordLabel" android:text="@string/word_meaning"/>
+            <TextView android:id="@+id/cardMeaning" style="@style/LuLine"/>
+            <TextView style="@style/WordLabel" android:text="@string/word_synonyms"/>
+            <TextView android:id="@+id/cardSynonyms" style="@style/LuLine"/>
+            <TextView style="@style/WordLabel" android:text="@string/word_example"/>
+            <TextView android:id="@+id/cardExample" style="@style/LuLine" android:fontFamily="sans-serif"
+                android:background="@drawable/lu_panel" android:padding="12dp"/>
+            <CheckBox android:id="@+id/cardKnown" android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:text="@string/word_known" android:minHeight="48dp" android:layout_marginTop="8dp"/>
+        </LinearLayout>
+    </LinearLayout>
+</ScrollView>

@@ -1,0 +1,26 @@
+<resources>
+    <string name="level_map">Level map</string>
+    <string name="map_previous">Previous region</string>
+    <string name="map_next">Next region</string>
+    <string name="map_here">My level</string>
+    <string name="map_jump">Go to level</string>
+    <string name="map_range">Levels %1$d–%2$d</string>
+    <string name="map_level">Level %1$d</string>
+    <string name="map_status">%1$d / %2$d XP</string>
+    <string name="map_chapter">Highland Pass</string>
+    <string name="map_previous_label">‹</string>
+    <string name="map_next_label">›</string>
+    <string name="map_back">Back</string>
+    <string name="map_target">Level %1$d · %2$d XP</string>
+    <style name="TrailArrow" parent="Widget.Material3.Button.TextButton">
+        <item name="android:layout_width">52dp</item>
+        <item name="android:layout_height">match_parent</item>
+        <item name="android:minHeight">48dp</item>
+        <item name="android:padding">0dp</item>
+        <item name="android:minWidth">0dp</item>
+        <item name="android:gravity">center</item>
+        <item name="android:textSize">32sp</item>
+        <item name="android:textColor">@color/lu_purple</item>
+        <item name="android:includeFontPadding">false</item>
+    </style>
+</resources>

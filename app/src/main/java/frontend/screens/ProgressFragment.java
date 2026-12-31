@@ -22,6 +22,9 @@ public final class ProgressFragment extends LevelFragment {
     @Override void bind() {
         choice(new int[]{R.id.period0,R.id.period1,R.id.period2},vm.period,false,i -> {vm.period=i; report();});
         report();
+        visible(R.id.openMap,vm.game);
+        click(R.id.openMap,() -> show(6));
+        click(R.id.openAnalysis,() -> {vm.reportDate=vm.data.today; show(5);});
         int[] cols={R.id.column0,R.id.column1,R.id.column2,R.id.column3,R.id.column4,R.id.column5,R.id.column6};
         int[] pcts={R.id.pct0,R.id.pct1,R.id.pct2,R.id.pct3,R.id.pct4,R.id.pct5,R.id.pct6};
         int[] days={R.id.weekday0,R.id.weekday1,R.id.weekday2,R.id.weekday3,R.id.weekday4,R.id.weekday5,R.id.weekday6};
@@ -35,6 +38,9 @@ public final class ProgressFragment extends LevelFragment {
             text(days[i],c.getDisplayName(Calendar.DAY_OF_WEEK,Calendar.NARROW_FORMAT,Locale.getDefault()));
             c.add(Calendar.DATE,1);
             View column=v(cols[i]);
+            int ago=6-i;
+            click(days[i],() -> {vm.reportDate=vm.data.today-ago; show(5);});
+            ((View)column.getParent()).setOnClickListener(view -> {vm.reportDate=vm.data.today-ago; show(5);});
             column.getLayoutParams().height=Math.round(pct*getResources().getDisplayMetrics().density);
             column.setVisibility(pct==0 ? View.GONE : View.VISIBLE);
             if(i==6) column.setBackgroundResource(R.drawable.lu_gold);

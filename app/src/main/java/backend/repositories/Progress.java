@@ -7,6 +7,7 @@ import java.util.List;
 
 public final class Progress {
     public final Player player;
+    public final List<LevelReward> rewards;
     public final JournalDay journal;
     public final List<Task> tasks;
     public final long today;
@@ -15,10 +16,10 @@ public final class Progress {
     public final int[] skills = new int[4];
     public int streak, shields;
     public final int[] done=new int[30], planned=new int[30], xp=new int[30];
-    public final Task fresh, story;
 
-    Progress(TaskDao dao,Player player,JournalDay entry,List<Task> tasks,long day) {
+    Progress(TaskDao dao,List<LevelReward> rewards,Player player,JournalDay entry,List<Task> tasks,long day) {
         this.player=player;
+        this.rewards=rewards;
         journal=entry;
         today=day;
         this.tasks=tasks;
@@ -27,8 +28,6 @@ public final class Progress {
         chest=dao.claimed(Rewards.chest(day));
         focused=dao.claimed(Rewards.focus(day));
         boss=dao.claimed(Rewards.boss(day));
-        fresh=dao.quest(Rewards.mission(true,day).questKey);
-        story=dao.quest(Rewards.mission(false,day).questKey);
         for(int i=0;i<skills.length;i++) skills[i]=dao.skillXp(i);
         for(TaskDay row:dao.days(day-29,day)) {
             int ago=(int)(day-row.day);

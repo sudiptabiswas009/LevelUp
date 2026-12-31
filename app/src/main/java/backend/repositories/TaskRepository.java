@@ -23,7 +23,7 @@ public final class TaskRepository {
         List<Task> tasks=dao.active(day);
         long start=last==null ? day : Math.max(last+1,day-29);
         for(Task t:tasks) {
-            for(long date=start;date<=day;date++) if(t.scheduled(date)) plan(t,date);
+            for(long date=Math.max(start,t.dailyFrom);date<=day;date++) if(t.scheduled(date)) plan(t,date);
         }
         JournalDay entry=new JournalDay();
         entry.day=day;
@@ -53,7 +53,7 @@ public final class TaskRepository {
                 t.done=t.due && row.done;
                 if(t.done) t.earned=row.reward;
             }
-            return new Progress(dao,p,db.players().journal(day),tasks,day);
+            return new Progress(dao,db.players().rewards(),p,db.players().journal(day),tasks,day);
         });
     }
 
@@ -80,9 +80,8 @@ public final class TaskRepository {
             } else {
                 Task old=dao.get(t.id);
                 if(old==null) throw new IllegalArgumentException("Task already archived");
-                // Changing a routine into a one-time task starts a new schedule.
-                // Earlier completions still belong to the same task and keep their credit.
-                t.createdDay=old.repeats() && !t.repeats() ? day : old.createdDay;
+                t.createdDay=old.createdDay;
+                t.dailyFrom=old.dailyFrom;
                 t.questKey=old.questKey;
                 dao.update(t);
                 dao.removePlan(t.id,day);
@@ -118,13 +117,5 @@ public final class TaskRepository {
 
     public void claim(long day,boolean sprint) {
         db.runInTransaction(() -> Rewards.daily(dao,db.players().get(),day,sprint));
-    }
-
-    public void accept(boolean fresh,long day) {
-        db.runInTransaction(() -> {
-            Player p=db.players().get();
-            Task t=Rewards.mission(fresh,day);
-            if(p.game && !p.exam && dao.quest(t.questKey)==null) save(t,day);
-        });
     }
 }

@@ -23,6 +23,9 @@
         android:textSize="24sp"
         android:textColor="@color/lu_text"
         android:fontFamily="@font/rune" />
+    <Button android:id="@+id/openMap" style="@style/LuAction" android:text="@string/level_map"
+        app:icon="@drawable/ic_trail" app:iconTint="@color/lu_purple" app:iconGravity="textStart"/>
+    <Button android:id="@+id/openAnalysis" style="@style/LuAction" android:text="@string/open_analysis"/>
     <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp"
         android:orientation="horizontal"
         android:baselineAligned="false"

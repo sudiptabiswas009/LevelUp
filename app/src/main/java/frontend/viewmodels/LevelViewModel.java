@@ -19,6 +19,43 @@ public final class LevelViewModel extends AndroidViewModel {
     private static final ExecutorService IO=Executors.newSingleThreadExecutor();
     private final Handler main=new Handler(Looper.getMainLooper());
     private final TaskRepository repo;
+    private final AppDatabase database;
+    public int returnTab;
+    public long reportDate=today();
+    private final MutableLiveData<DayReport> history=new MutableLiveData<>();
+    public LiveData<DayReport> history() { return history; }
+    public void analyze(long date) {
+        reportDate=Math.min(date,today());
+        long requested=reportDate;
+        IO.execute(() -> {
+            try {
+                DayReport result=DayReport.read(database,requested);
+                main.post(() -> { if(requested==reportDate) history.setValue(result); });
+            } catch(RuntimeException failure) {
+                main.post(() -> history.setValue(null));
+            }
+        });
+    }
+
+    public void setReward(int level,String value) {
+        run(day -> {profiles.setReward(level,value);return 0;},false);
+    }
+    public void removeReward(int level) {
+        run(day -> {profiles.removeReward(level);return 0;},false);
+    }
+    public void claimReward(int level) {
+        run(day -> {
+            if(!profiles.claimReward(level)) throw new IllegalArgumentException("Reward is not available");
+            return 0;
+        },false);
+    }
+    public LevelReward nextReward() {
+        for(LevelReward reward:data.rewards) if(!reward.claimed) return reward;
+        return null;
+    }
+    public void syncReminders() {
+        IO.execute(() -> backend.notifications.ReminderScheduler.sync(getApplication()));
+    }
     private final PlayerRepository profiles;
     private final MutableLiveData<Integer> updates=new MutableLiveData<>();
     public LiveData<Integer> updates() { return updates; }
@@ -28,7 +65,7 @@ public final class LevelViewModel extends AndroidViewModel {
     public Task draft=new Task();
     public int tab, period=1, duration=1, pending, saved;
     public boolean saving, goHome;
-    public String error;
+    public String error,celebration;
     public int avatar, mood=-1;
     public String player="";
     public boolean game,minimum,exam,notify,sound,haptic,focused,chest;
@@ -38,6 +75,7 @@ public final class LevelViewModel extends AndroidViewModel {
     public LevelViewModel(Application app) {
         super(app);
         AppDatabase db=AppDatabase.get(app);
+        database=db;
         repo=new TaskRepository(db);
         profiles=new PlayerRepository(db);
         refresh();
@@ -48,6 +86,16 @@ public final class LevelViewModel extends AndroidViewModel {
     private static long today() {return LocalDate.now().toEpochDay();}
 
     private void publish(Progress p) {
+        if(p!=null && data!=null && p.player.game && p.total>data.total) {
+            int gained=p.total-data.total;
+            int newLevel=Rules.level(p.total);
+            celebration="+"+gained+" XP";
+            if(newLevel>level()) {
+                celebration+="  ·  Level "+newLevel+" reached!";
+                for(LevelReward r:p.rewards) if(!r.claimed && r.level==newLevel)
+                    celebration+="  ·  "+r.title+" unlocked";
+            }
+        }
         data=p;
         if(p==null) return;
         tasks=p.tasks;
@@ -73,6 +121,7 @@ public final class LevelViewModel extends AndroidViewModel {
             try {
                 int result=change.applyAsInt(day);
                 Progress state=repo.load(day);
+                backend.notifications.ReminderScheduler.sync(getApplication());
                 main.post(() -> {
                     pending--;
                     publish(state);
@@ -124,7 +173,6 @@ public final class LevelViewModel extends AndroidViewModel {
         },false);
     }
     public void claim() {run(day -> {repo.claim(day,false); return 0;},false);}
-    public void accept(boolean fresh) {run(day -> {repo.accept(fresh,day); return 0;},false);}
     public void check(Task task,boolean done) {
         long displayed=data.today;
         run(day -> {

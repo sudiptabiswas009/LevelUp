@@ -10,6 +10,7 @@ import androidx.room.*;
 public class TaskDay {
     public int taskId, skill;
     public long day;
+    @ColumnInfo(defaultValue="0") public long completedAt;
     @NonNull public String name = "";
     public boolean done;
     public Integer reward;

@@ -6,6 +6,7 @@ import androidx.activity.result.contract.ActivityResultContracts;
 import com.example.levelup.R;
 import frontend.dialogs.CharacterDialog;
 import backend.entities.Task;
+import backend.notifications.ReminderScheduler;
 import java.io.OutputStream;
 import java.nio.charset.StandardCharsets;
 import org.json.JSONArray;
@@ -32,7 +33,26 @@ public final class ProfileFragment extends LevelFragment {
             visible(R.id.rank,b);
             visible(R.id.skills,b);
         });
-        setting(R.id.notify,vm.notify,b -> vm.setting(p -> p.reminders=b));
+        visible(R.id.myRewards,vm.game);
+        click(R.id.myRewards,() -> frontend.dialogs.RewardDialog.show(requireContext(),vm));
+        boolean allowed=ReminderScheduler.allowed(requireContext());
+        boolean precise=ReminderScheduler.precise(requireContext());
+        setting(R.id.notify,vm.notify,b -> {
+            if(b && !allowed) host().enableReminders();
+            else vm.setting(p -> p.reminders=b);
+        });
+        text(R.id.reminderStatus,!vm.notify ? "Task reminders are paused." :
+                !allowed ? "Allow notifications on this phone to receive task reminders." :
+                ReminderScheduler.blockedChannel(requireContext()) ? "A reminder channel is muted. Check Android settings." :
+                precise ? "Reminders are set for your task times." : "Android may delay reminders. Allow precise timing for scheduled alerts.");
+        visible(R.id.allowAlerts,vm.notify);
+        text(R.id.allowAlerts,allowed ? "Notification settings" : "Allow notifications");
+        click(R.id.allowAlerts,host()::enableReminders);
+        visible(R.id.alarmAccess,vm.notify && allowed && !precise);
+        text(R.id.alarmAccess,"Allow precise timing");
+        click(R.id.alarmAccess,host()::alarmSettings);
+        visible(R.id.testAlert,vm.notify && allowed);
+        click(R.id.testAlert,() -> ReminderScheduler.post(requireContext(),0,"LevelUp test",false));
         setting(R.id.sound,vm.sound,b -> vm.setting(p -> p.sound=b));
         setting(R.id.haptic,vm.haptic,b -> vm.setting(p -> p.haptic=b));
         setting(R.id.minimum,vm.minimum,b -> vm.setting(p -> p.minimum=b));
@@ -57,7 +77,10 @@ public final class ProfileFragment extends LevelFragment {
                         .put("reminder",new String[]{"gentle","normal","off"}[t.reminder])
                         .put("xp",t.xp).put("essential",t.essential).put("completed",t.done));
                 }
-                JSONObject data=new JSONObject().put("player",vm.player).put("avatar",vm.avatar)
+                JSONArray rewards=new JSONArray();
+                for(backend.entities.LevelReward r:vm.data.rewards)
+                    rewards.put(new JSONObject().put("level",r.level).put("title",r.title).put("claimed",r.claimed));
+                JSONObject data=new JSONObject().put("levelRewards",rewards).put("player",vm.player).put("avatar",vm.avatar)
                     .put("level",vm.level()).put("totalXP",vm.total()).put("date",java.time.LocalDate.ofEpochDay(vm.data.today).toString())
                     .put("chestClaimed",vm.chest).put("sprintCompleted",vm.focused).put("tasks",tasks);
                 out.write(data.toString(2).getBytes(StandardCharsets.UTF_8));

@@ -18,8 +18,12 @@ import androidx.core.view.WindowCompat;
 import androidx.lifecycle.ViewModelProvider;
 import com.example.levelup.R;
 import frontend.screens.LevelFragment;
+import backend.notifications.ReminderScheduler;
+import androidx.activity.result.contract.ActivityResultContracts;
+import android.content.Intent;
+import android.provider.Settings;
 import frontend.screens.HomeFragment;
-import frontend.screens.QuestsFragment;
+import frontend.screens.VocabularyFragment;
 import frontend.screens.AddTaskFragment;
 import frontend.screens.ProgressFragment;
 import frontend.screens.ProfileFragment;
@@ -33,6 +37,7 @@ public final class MainActivity extends AppCompatActivity {
     private static final int[] ICON = {R.id.icon0,R.id.icon1,R.id.icon2,R.id.icon3,R.id.icon4};
     private static final int[] CAPTION = {R.id.caption0,R.id.caption1,R.id.caption2,R.id.caption3,R.id.caption4};
     private LevelViewModel vm;
+    private Snackbar feedback;
     private androidx.appcompat.app.AlertDialog setup;
     private final Runnable dateCheck = new Runnable() {
         @Override public void run() {
@@ -44,7 +49,7 @@ public final class MainActivity extends AppCompatActivity {
     private SharedPreferences prefs;
     private final Handler handler = new Handler(Looper.getMainLooper());
     private final OnBackPressedCallback back = new OnBackPressedCallback(false) {
-        @Override public void handleOnBackPressed() { show(0); }
+        @Override public void handleOnBackPressed() { show(vm.tab>=5 ? vm.returnTab : 0); }
     };
 
     @Override protected void onCreate(Bundle state) {
@@ -55,6 +60,7 @@ public final class MainActivity extends AppCompatActivity {
         vm = new ViewModelProvider(this).get(LevelViewModel.class);
         WindowCompat.setDecorFitsSystemWindows(getWindow(), false);
         setContentView(R.layout.activity_main);
+        ReminderScheduler.channels(this);
         View root = findViewById(R.id.main);
         boolean light = !getResources().getConfiguration().isNightModeActive();
         WindowCompat.getInsetsController(getWindow(),root).setAppearanceLightStatusBars(light);
@@ -102,6 +108,57 @@ public final class MainActivity extends AppCompatActivity {
             else show(0);
         } else if(screen()==null) show(vm.tab);
         else screen().refresh();
+        if(getIntent().hasExtra("taskId")) openNotification(getIntent());
+        if(vm.celebration!=null) {
+            android.widget.Toast.makeText(this,vm.celebration,android.widget.Toast.LENGTH_SHORT).show();
+            vm.celebration=null;
+        }
+    }
+
+    @Override protected void onNewIntent(Intent intent) {
+        super.onNewIntent(intent);
+        setIntent(intent);
+        if(vm.ready() && !getSupportFragmentManager().isStateSaved()) openNotification(intent);
+    }
+
+    private void openNotification(Intent intent) {
+        int id=intent.getIntExtra("taskId",0);
+        intent.removeExtra("taskId");
+        if(vm.saving) return;
+        Task t=vm.find(id);
+        if(t==null || (vm.minimum && !t.essential)) show(0);
+        else showSaved(t);
+    }
+
+    private final androidx.activity.result.ActivityResultLauncher<String> permission=
+            registerForActivityResult(new ActivityResultContracts.RequestPermission(), granted -> {
+                vm.syncReminders();
+                vm.refresh();
+                note(granted ? "Notifications allowed" : "Notifications are off. You can allow them in Profile.");
+            });
+
+    public void enableReminders() {
+        if(!vm.notify) vm.setting(p -> p.reminders=true);
+        if(!ReminderScheduler.allowed(this) && (!prefs.getBoolean("asked",false) ||
+                shouldShowRequestPermissionRationale(android.Manifest.permission.POST_NOTIFICATIONS))) {
+            prefs.edit().putBoolean("asked",true).apply();
+            permission.launch(android.Manifest.permission.POST_NOTIFICATIONS);
+        } else {
+            startActivity(new Intent(Settings.ACTION_APP_NOTIFICATION_SETTINGS)
+                    .putExtra(Settings.EXTRA_APP_PACKAGE,getPackageName()));
+        }
+    }
+    public void alarmSettings() {
+        try {
+            startActivity(new Intent(Settings.ACTION_REQUEST_SCHEDULE_EXACT_ALARM,
+                    android.net.Uri.parse("package:"+getPackageName())));
+        } catch(android.content.ActivityNotFoundException error) {
+            note("Precise reminder settings are unavailable on this device.");
+        }
+    }
+    @Override protected void onResume() {
+        super.onResume();
+        if(vm.ready() && vm.pending==0) vm.refresh();
     }
 
     private LevelFragment screen() {
@@ -114,18 +171,30 @@ public final class MainActivity extends AppCompatActivity {
     }
 
     public void note(String value) {
-        Snackbar.make(content,value,Snackbar.LENGTH_SHORT).setAnchorView(findViewById(TABS[0])).show();
+        if(feedback!=null) feedback.dismiss();
+        feedback=Snackbar.make(content,value,Snackbar.LENGTH_SHORT).setAnchorView(findViewById(TABS[0]));
+        feedback.show();
     }
 
     public void show(int tab) {
         if(!vm.ready() || vm.saving) return;
+        if(feedback!=null) {feedback.dismiss();feedback=null;}
         LevelFragment next;
         switch (tab) {
             case 0: next = new HomeFragment(); break;
-            case 1: next = new QuestsFragment(); break;
+            case 1: next = new VocabularyFragment(); break;
             case 2: next = new AddTaskFragment(); break;
             case 3: next = new ProgressFragment(); break;
             case 4: next = new ProfileFragment(); break;
+            case 5:
+                if(vm.tab!=5) vm.returnTab=vm.tab;
+                next = new frontend.screens.AnalysisFragment();
+                break;
+            case 6:
+                if(!vm.game) return;
+                if(vm.tab<5) vm.returnTab=vm.tab;
+                next = new frontend.screens.LevelMapFragment();
+                break;
             default: throw new IllegalArgumentException("Unknown tab " + tab);
         }
         getSystemService(InputMethodManager.class).hideSoftInputFromWindow(content.getWindowToken(),0);
@@ -143,7 +212,7 @@ public final class MainActivity extends AppCompatActivity {
         vm.tab = tab;
         back.setEnabled(tab != 0);
         for (int i=0; i<5; i++) {
-            boolean active = i == tab;
+            boolean active = i == (tab>=5 ? 3 : tab);
             View item = findViewById(TABS[i]);
             item.setSelected(active);
             item.setBackgroundResource(active ? R.drawable.lu_nav_selected : R.drawable.lu_transparent);

@@ -46,17 +46,17 @@
         android:orientation="vertical"
         android:gravity="center"
         android:minHeight="58dp"
-        android:contentDescription="@string/ui_quests"
+        android:contentDescription="@string/vocabulary"
         android:focusable="true"
         android:foreground="?attr/selectableItemBackground">
       <ImageView
           android:id="@+id/icon1" android:layout_width="32dp" android:layout_height="32dp"
           android:padding="4dp"
-          android:src="@drawable/lu_ic_quests"
+          android:src="@drawable/ic_words"
           android:importantForAccessibility="no" android:layout_gravity="center" />
       <TextView
           android:id="@+id/caption1" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="1dp"
-          android:text="@string/ui_quests"
+          android:text="@string/word_tab"
           android:textSize="11sp"
           android:textColor="@color/lu_muted"
           android:fontFamily="sans-serif-medium"
